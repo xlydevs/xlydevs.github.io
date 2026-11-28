@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>openlive privacy policy</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+  <nav><a href="./">← openlive</a> <a href="#es">Español</a></nav>
+  <h1>Privacy policy</h1>
+  <p class="lead">Last updated: 28 November 2026</p>
+
+  <p>openlive is an open-source program that runs on your own computer. It has no server, no accounts of its own and no
+  analytics. The people who make openlive never receive your data.</p>
+
+  <h2>What openlive reads</h2>
+  <ul>
+    <li><strong>Twitch</strong> (if you sign in): your user name and the channels you follow, to show which are live. Scopes:
+      <code>user:read:follows</code>, and <code>user:write:chat</code> to send chat messages you type yourself.</li>
+    <li><strong>YouTube / Google</strong> (if you sign in): the list of YouTube channels you are subscribed to, to show which
+      are live. Scope: <code>https://www.googleapis.com/auth/youtube.readonly</code> (read only). openlive never posts,
+      likes, subscribes or changes anything in your Google account.</li>
+    <li><strong>Kick</strong>: only the public pages of the channels you add. No sign-in.</li>
+  </ul>
+
+  <h2>Where your data goes</h2>
+  <p>Everything stays on your computer: sign-in tokens, your channel lists and settings are saved in openlive's folders
+  in your user account (<code>~/.local/share/openlive</code> and <code>~/.config/openlive</code>, or
+  <code>%LOCALAPPDATA%</code> / <code>%APPDATA%</code> on Windows). Token files are readable only by your user where the
+  system allows it.</p>
+  <p>openlive only talks to Twitch, Kick, YouTube and Google to fetch what it shows, and to GitHub to check for a newer
+  version of openlive. Your data is not sold, shared, transferred or sent to anyone else, and it is not used for
+  advertising or to train any model.</p>
+
+  <h2>Google user data</h2>
+  <p>openlive's use and transfer of information received from Google APIs adheres to the
+  <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+  including the Limited Use requirements. YouTube data is used only to show you which of your subscriptions are live,
+  inside openlive, on your computer. No person reads it.</p>
+
+  <h2>Removing your data</h2>
+  <ul>
+    <li>Sign out in openlive's Settings tab (5): openlive revokes the token and deletes it.</li>
+    <li>Revoke access any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>
+      (Google) or <a href="https://www.twitch.tv/settings/connections">twitch.tv/settings/connections</a> (Twitch).</li>
+    <li>Uninstall openlive and delete the folders above to remove everything.</li>
+  </ul>
+
+  <h2>Contact</h2>
+  <p><a href="https://github.com/xlydevs/openlive/issues">github.com/xlydevs/openlive/issues</a> or
+  <a href="mailto:xlydevs@gmail.com">xlydevs@gmail.com</a>.</p>
+
+  <h1 id="es" style="margin-top:56px">Política de privacidad</h1>
+  <p>openlive es un programa de código abierto que se ejecuta en tu ordenador. No tiene servidor, ni cuentas propias, ni
+  analíticas. Quienes hacen openlive nunca reciben tus datos.</p>
+  <ul>
+    <li><strong>Twitch</strong> (si inicias sesión): tu nombre de usuario y los canales que sigues; y enviar al chat los mensajes que tú escribes.</li>
+    <li><strong>YouTube / Google</strong> (si inicias sesión): la lista de canales a los que estás suscrito, solo lectura
+      (<code>youtube.readonly</code>), para ver cuáles están en directo. openlive nunca publica, da me gusta, se suscribe ni cambia nada.</li>
+    <li><strong>Kick</strong>: solo las páginas públicas de los canales que añades.</li>
+  </ul>
+  <p>Todo se guarda en tu ordenador. openlive solo se conecta a Twitch, Kick, YouTube y Google para obtener lo que
+  muestra, y a GitHub para ver si hay versión nueva. No se vende, comparte ni envía nada a nadie. El uso de los datos de
+  las API de Google cumple la <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de
+  datos de usuario de los servicios de API de Google</a>, incluidos los requisitos de Uso Limitado.</p>
+  <p>Para borrar tus datos: cierra sesión en Ajustes (5) o revoca el acceso en
+  <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>, y desinstala openlive.</p>
+
+  <footer>openlive · <a href="./">Home</a> · <a href="mailto:xlydevs@gmail.com">xlydevs@gmail.com</a></footer>
+</main>
+</body>
+</html>

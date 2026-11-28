@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>openlive</title>
+<meta name="description" content="openlive: see which Twitch, Kick and YouTube channels you watch are live, and watch them in mpv with rewind and chat. Free and open source.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+  <h1><span>◈</span> openlive</h1>
+  <p class="lead">Who you watch is live right now? A free, open-source terminal app for Twitch, Kick and YouTube live streams.</p>
+  <nav>
+    <a href="https://github.com/xlydevs/openlive">Source code (GitHub)</a>
+    <a href="privacy.html">Privacy policy</a>
+    <a href="https://github.com/xlydevs/openlive/issues">Help and contact</a>
+  </nav>
+
+  <img src="https://raw.githubusercontent.com/xlydevs/openlive/main/docs/demo.gif" alt="openlive showing live channels in a terminal">
+
+  <h2>What it does</h2>
+  <ul>
+    <li><strong>One list of who is live</strong> across Twitch, Kick and YouTube, with viewers, game and uptime.</li>
+    <li><strong>Watch in your own player</strong> (mpv), with rewind to the start of the stream and a Twitch chat sidebar.</li>
+    <li><strong>Runs on your computer.</strong> No server, no account of its own, no analytics.</li>
+  </ul>
+
+  <h2>How openlive uses your Google account</h2>
+  <p>Signing in with Google is optional. If you do, openlive asks for read-only access to your YouTube account
+  (<code>youtube.readonly</code>) to read the list of channels you are subscribed to, so it can show which of them are live.
+  openlive never posts, likes, subscribes or changes anything. The sign-in token stays on your computer, and signing out
+  in openlive revokes it. Details in the <a href="privacy.html">privacy policy</a>.</p>
+
+  <h2>Install</h2>
+  <p>macOS and Linux:</p>
+  <pre>curl -LsSf https://raw.githubusercontent.com/xlydevs/openlive/main/install.sh | sh</pre>
+  <p>Windows (PowerShell):</p>
+  <pre>irm https://raw.githubusercontent.com/xlydevs/openlive/main/install.ps1 | iex</pre>
+  <p>With Python 3.11+: <code>pipx install openlive</code>. Then run <code>openlive</code>.</p>
+
+  <footer>openlive is MIT-licensed open-source software by xlydevs · <a href="privacy.html">Privacy policy</a> · <a href="mailto:xlydevs@gmail.com">xlydevs@gmail.com</a></footer>
+</main>
+</body>
+</html>
