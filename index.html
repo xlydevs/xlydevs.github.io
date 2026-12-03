@@ -3,39 +3,338 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>xlydevs</title>
-<meta name="description" content="Small, local-first open source tools: openlive for live streams, toktop for AI token usage, talkable for voice dictation, 8th for local music on Android and wts-createstickers for WhatsApp stickers.">
+<title>Carlos · xlydevs — developer building local-first software</title>
+<meta name="description" content="Portfolio of Carlos (xlydevs), a developer looking for a first role. Five open-source, local-first projects in Python, Rust, Swift, Kotlin and TypeScript: openlive, toktop, talkable, 8th and wts-createstickers.">
+<meta name="theme-color" content="#0a0e17">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xlydevs.github.io/">
+<meta property="og:title" content="Carlos · xlydevs">
+<meta property="og:description" content="Software that stays on your machine. Five open-source, local-first projects.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
+<script src="main.js" defer></script>
 </head>
-<body>
-<main>
-  <h1><span>◈</span> xlydevs</h1>
-  <p class="lead">Small, local-first tools. No accounts, no telemetry, no cloud.</p>
-  <nav>
-    <a href="https://github.com/xlydevs">Source on GitHub</a>
-    <a href="mailto:xlydevs@gmail.com">Contact</a>
-  </nav>
+<body class="home">
 
-  <h2>Projects</h2>
-  <ul>
-    <li><a href="openlive/"><strong>openlive</strong></a>: who you watch is live right now on Twitch, Kick and YouTube, in a terminal dashboard, with rewind and chat in mpv.
-      <a href="https://github.com/xlydevs/openlive">Source</a></li>
-    <li><strong>toktop</strong>: where your AI tokens go. A terminal dashboard of token usage across Claude Code, opencode and other AI coding tools.
-      <a href="https://github.com/xlydevs/toktop">Source</a></li>
-    <li><strong>talkable</strong>: free, private voice dictation for macOS, Windows and Linux. Hold a key, speak, release: the text lands where your cursor is, and the audio never leaves your machine.
-      <a href="https://github.com/xlydevs/talkable">Source</a></li>
-    <li><strong>8th</strong>: a local music player for Android, written in Kotlin. Your files, no streaming, no accounts.
-      <a href="https://github.com/xlydevs/8th">Source</a></li>
-    <li><strong>wts-createstickers</strong>: a small WhatsApp bot that turns photos, videos and X / TikTok / Instagram links into stickers, with sound if you want it.
-      <a href="https://github.com/xlydevs/wts-createstickers">Source</a></li>
-  </ul>
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="xlydevs, back to top">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6 58 32 32 58 6 32Z" fill="none" stroke="#f2cc8f" stroke-width="5"/><path d="M32 21 43 32 32 43 21 32Z" fill="#f2cc8f"/></svg>
+      xlydevs
+    </a>
+    <nav aria-label="Sections">
+      <a href="#work"><span>01</span> work</a>
+      <a href="#approach"><span>02</span> approach</a>
+      <a href="#stack"><span>03</span> stack</a>
+      <a href="#terminal"><span>04</span> terminal</a>
+      <a href="#contact"><span>05</span> contact</a>
+    </nav>
+    <a class="status" href="#contact"><i class="dot"></i> open to work</a>
+  </div>
+</header>
 
-  <h2>Privacy</h2>
-  <p>None of these tools has telemetry, analytics or crash reporting. openlive is the only one that signs in to an
-  external account (Google, optional, read-only), and its data stays on your computer. Details in the
-  <a href="openlive/privacy.html">openlive privacy policy</a>.</p>
+<main id="top">
 
-  <footer>MIT-licensed open-source software by xlydevs · <a href="https://github.com/xlydevs">github.com/xlydevs</a> · <a href="mailto:xlydevs@gmail.com">xlydevs@gmail.com</a></footer>
+  <section class="hero" aria-labelledby="hero-title">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <p class="eyebrow"><b>◈</b> Carlos · developer · xlydevs</p>
+      <h1 id="hero-title">Software that stays<br class="br-wide"> on <em>your&nbsp;machine</em></h1>
+      <p class="lead">I build <strong>local-first tools</strong>: no accounts, no telemetry, no cloud in the middle.
+        Five open-source projects so far, from terminal dashboards to an Android app. Now I'm looking for <strong>my first role</strong>.</p>
+      <div class="ctas">
+        <a class="btn primary" href="#work">See the work <span class="arrow">↓</span></a>
+        <a class="btn" href="mailto:xlydevs@gmail.com">xlydevs@gmail.com</a>
+      </div>
+      <div class="stats">
+        <div><b data-count="5">05</b><span>open-source projects</span></div>
+        <div><b data-count="6">06</b><span>languages shipped</span></div>
+        <div><b data-count="4">04</b><span>platforms: macOS, Windows,<br>Linux, Android</span></div>
+        <div><b>00</b><span>trackers on this page</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <ul>
+      <li>Python</li><li>Rust</li><li>Swift</li><li>Kotlin</li><li>TypeScript</li><li>Lua</li><li>Tauri</li><li>Jetpack Compose</li><li>Textual</li><li>whisper.cpp</li><li>Node.js</li><li>ffmpeg</li><li>GitHub Actions</li>
+      <li>Python</li><li>Rust</li><li>Swift</li><li>Kotlin</li><li>TypeScript</li><li>Lua</li><li>Tauri</li><li>Jetpack Compose</li><li>Textual</li><li>whisper.cpp</li><li>Node.js</li><li>ffmpeg</li><li>GitHub Actions</li>
+    </ul>
+  </div>
+
+  <!-- 01 WORK -->
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow"><b>01</b> selected work</p>
+          <h2 id="work-title">Things I've shipped</h2>
+        </div>
+        <p>Each one is open source, with an installer or a download, CI, and docs in English and Spanish.</p>
+      </div>
+
+      <div class="projects">
+
+        <article class="project openlive reveal">
+          <div class="info">
+            <span class="num" aria-hidden="true">01</span>
+            <h3>openlive <small>v0.1.4 · PyPI</small></h3>
+            <p class="tagline">Who you watch is live, right now.</p>
+            <p>A terminal dashboard of the Twitch, Kick and YouTube channels you follow that are streaming at this moment. Pick one and it plays in your own player.</p>
+            <ul class="feats">
+              <li>Every platform in one live list, refreshed every minute.</li>
+              <li>Rewind a live stream in mpv, even to before you opened it, with a Twitch chat sidebar.</li>
+              <li>Sign in with a code: no developer account, no keys to copy.</li>
+            </ul>
+            <ul class="tags"><li>Python</li><li>Textual</li><li>Lua · mpv</li><li>streamlink</li></ul>
+            <div class="links">
+              <a href="openlive/">Project page</a>
+              <a href="https://github.com/xlydevs/openlive">Source</a>
+              <a href="https://pypi.org/project/openlive/">PyPI</a>
+            </div>
+          </div>
+          <div class="viz" role="img" aria-label="Illustration: a terminal list of live channels with a rewind bar">
+            <div class="win" aria-hidden="true">
+              <div class="win-top"><i></i><i></i><i></i><span>openlive — Following</span><em>● 6 live</em></div>
+              <div class="ol-chips"><b>Following</b><b>Browse</b><b>Search</b><b>TW</b><b>KI</b><b>YT</b></div>
+              <div class="ol-rows">
+                <div><i></i><span>TW</span><span>channel_one</span><u>Just Chatting</u><s>2h14</s></div>
+                <div><i></i><span>YT</span><span>channel_two</span><u>Science</u><s>0h41</s></div>
+                <div><i></i><span>KI</span><span>channel_three</span><u>Music</u><s>5h02</s></div>
+                <div><i></i><span>TW</span><span>channel_four</span><u>Retro games</u><s>1h20</s></div>
+                <div><i></i><span>YT</span><span>channel_five</span><u>Podcast</u><s>0h12</s></div>
+                <div><i></i><span>KI</span><span>channel_six</span><u>Chess</u><s>3h47</s></div>
+              </div>
+              <div class="ol-play"><span>← rewind</span><div class="ol-track"></div><span class="ol-live">LIVE</span></div>
+            </div>
+            <span class="viz-label">illustration</span>
+          </div>
+        </article>
+
+        <article class="project toktop reveal">
+          <div class="info">
+            <span class="num" aria-hidden="true">02</span>
+            <h3>toktop <small>v0.2.0</small></h3>
+            <p class="tagline">Where do your AI tokens go?</p>
+            <p>A terminal dashboard of the tokens you spend across your AI coding tools: Claude Code, Codex, Gemini CLI, opencode, Cline and ten more. It reads the data each app already keeps on disk.</p>
+            <ul class="feats">
+              <li>History that never shrinks: usage is copied into toktop's own database.</li>
+              <li>Yearly heatmap, stacked daily chart and a calendar you can drill into.</li>
+              <li>API-price estimates per model from public prices, updated daily.</li>
+            </ul>
+            <ul class="tags"><li>Python</li><li>Textual</li><li>TUI</li></ul>
+            <div class="links">
+              <a href="https://github.com/xlydevs/toktop">Source</a>
+              <a href="https://github.com/xlydevs/toktop/releases/latest">Latest release</a>
+            </div>
+          </div>
+          <div class="viz" role="img" aria-label="Illustration: a yearly heatmap and daily token bars">
+            <div class="win" aria-hidden="true">
+              <div class="win-top"><i></i><i></i><i></i><span>toktop — Usage</span><em>demo data</em></div>
+              <div class="tk-body">
+                <div class="tk-kpis">
+                  <div><b>12.8M</b><span>tokens · 30 days</span></div>
+                  <div><b>9</b><span>models</span></div>
+                  <div><b>3</b><span>sources</span></div>
+                </div>
+                <div class="heat" id="heat"></div>
+                <div class="tk-bars" id="bars"></div>
+              </div>
+            </div>
+            <span class="viz-label">illustration · made-up numbers</span>
+          </div>
+        </article>
+
+        <article class="project talkable reveal">
+          <div class="info">
+            <span class="num" aria-hidden="true">03</span>
+            <h3>talkable <small>v0.4.3</small></h3>
+            <p class="tagline">Talk. It types.</p>
+            <p>Free, private voice dictation for macOS, Windows and Linux. Hold a key, speak, release: the text lands wherever your cursor is, in any app.</p>
+            <ul class="feats">
+              <li>Native Swift app on macOS with on-device speech recognition.</li>
+              <li>Tauri app on Windows and Linux with whisper.cpp, plus Qwen3 for offline polish and translation.</li>
+              <li>The audio never leaves your computer and is gone when you release the key.</li>
+            </ul>
+            <ul class="tags"><li>Swift</li><li>Rust</li><li>Tauri</li><li>whisper.cpp</li></ul>
+            <div class="links">
+              <a href="https://github.com/xlydevs/talkable">Source</a>
+              <a href="https://github.com/xlydevs/talkable/releases/latest">Download</a>
+            </div>
+          </div>
+          <div class="viz" role="img" aria-label="Illustration: a held key, a voice waveform and the typed text">
+            <div class="tb" aria-hidden="true">
+              <div class="key"><kbd>fn</kbd> hold to talk</div>
+              <div class="wave" id="wave"></div>
+              <div class="tb-text" id="tb-text">Talk. It types.</div>
+              <div class="tb-note">● on-device · offline</div>
+            </div>
+            <span class="viz-label">illustration</span>
+          </div>
+        </article>
+
+        <article class="project eighth reveal">
+          <div class="info">
+            <span class="num" aria-hidden="true">04</span>
+            <h3>8th <small>v1.0.2 · Android</small></h3>
+            <p class="tagline">Your music, just as it is on your phone.</p>
+            <p>A local music player for Android, 100% Kotlin. No streaming, no accounts: albums, artists and search over the files you already have.</p>
+            <ul class="feats">
+              <li>Synced lyrics with the current line highlighted, fine sync adjustment and an offline cache.</li>
+              <li>Dark theme with dynamic colour taken from the cover that is playing.</li>
+              <li>Background playback with Media3, an editable queue and playlists.</li>
+            </ul>
+            <ul class="tags"><li>Kotlin</li><li>Jetpack Compose</li><li>Media3</li><li>Material 3</li></ul>
+            <div class="links">
+              <a href="https://github.com/xlydevs/8th">Source</a>
+              <a href="https://github.com/xlydevs/8th/releases/latest/download/8th.apk">Download APK</a>
+            </div>
+          </div>
+          <div class="viz" role="img" aria-label="Illustration: a phone playing music with synced lyrics">
+            <div class="phone" aria-hidden="true">
+              <div class="disc"></div>
+              <div class="lyrics" id="lyrics"><div><p>&nbsp;</p><p class="on">no streaming, no accounts</p><p>just the files you own</p><p>every line in time</p><p>even offline</p><p>your music, as it is</p></div></div>
+              <div class="ctrl"><span>⏮</span><b>▶</b><span>⏭</span></div>
+            </div>
+            <span class="viz-label">illustration</span>
+          </div>
+        </article>
+
+        <article class="project stickers reveal">
+          <div class="info">
+            <span class="num" aria-hidden="true">05</span>
+            <h3>wts-createstickers <small>v0.1.0</small></h3>
+            <p class="tagline">Paste a link, get a sticker.</p>
+            <p>A small WhatsApp bot that runs on your own computer, a mini PC or an old phone. Send it a photo, a video or a link and it replies with the sticker.</p>
+            <ul class="feats">
+              <li>Photos, videos, GIFs, and X, TikTok and Instagram links.</li>
+              <li>Sound stickers: for videos with audio, a poll asks whether to keep it.</li>
+              <li>Steps quality, frame rate and length down until it fits WhatsApp's limits.</li>
+            </ul>
+            <ul class="tags"><li>TypeScript</li><li>Node.js</li><li>Baileys</li><li>ffmpeg</li><li>yt-dlp</li></ul>
+            <div class="links">
+              <a href="https://github.com/xlydevs/wts-createstickers">Source</a>
+            </div>
+          </div>
+          <div class="viz" role="img" aria-label="Illustration: a chat where a link becomes a sticker">
+            <div class="chat" aria-hidden="true">
+              <div class="msg me m1">look at this <u>x.com/…/status/…</u></div>
+              <div class="msg bot m2 poll"><b>Keep the sound?</b><span>Yes <i>●</i></span><span>No</span></div>
+              <div class="sticker"></div>
+            </div>
+            <span class="viz-label">illustration</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 APPROACH -->
+  <section class="section" id="approach" aria-labelledby="approach-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow"><b>02</b> approach</p>
+          <h2 id="approach-title">How I build</h2>
+        </div>
+        <p>What you'll find across these projects.</p>
+      </div>
+      <div class="principles">
+        <div class="principle reveal">
+          <h3>Local-first</h3>
+          <p>Your data stays where it is. No accounts of mine, no analytics, no server in the middle. If it can run on your machine, it does.</p>
+        </div>
+        <div class="principle reveal">
+          <h3>Shipped, not just pushed</h3>
+          <p>One-line installers, a signed APK, releases built by CI, an updater that restarts the app by itself. Someone who isn't a developer can use it.</p>
+        </div>
+        <div class="principle reveal">
+          <h3>Written for people</h3>
+          <p>Plain-language READMEs in English and Spanish, demos, and a prompt you can paste to your AI agent to install it for you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 STACK -->
+  <section class="section" id="stack" aria-labelledby="stack-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow"><b>03</b> stack</p>
+          <h2 id="stack-title">What I work with</h2>
+        </div>
+        <p>Every item here is in a project you can open and read.</p>
+      </div>
+      <div class="stack reveal">
+        <div><b>Python</b><span>Textual TUIs · <i>openlive, toktop</i></span></div>
+        <div><b>Rust</b><span>Tauri desktop app · <i>talkable</i></span></div>
+        <div><b>Swift</b><span>native macOS app · <i>talkable</i></span></div>
+        <div><b>Kotlin</b><span>Jetpack Compose, Media3 · <i>8th</i></span></div>
+        <div><b>TypeScript</b><span>Node.js, Baileys · <i>wts-createstickers</i></span></div>
+        <div><b>Lua</b><span>custom mpv player UI · <i>openlive</i></span></div>
+        <div><b>Local AI</b><span>whisper.cpp, Qwen3 · <i>talkable</i></span></div>
+        <div><b>Media</b><span>ffmpeg, yt-dlp, streamlink · <i>stickers, openlive</i></span></div>
+        <div><b>Shipping</b><span>GitHub Actions, uv, installers · <i>all of them</i></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 TERMINAL -->
+  <section class="section" id="terminal" aria-labelledby="term-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow"><b>04</b> terminal</p>
+          <h2 id="term-title">Prefer a shell?</h2>
+        </div>
+        <p>Most of what I build lives in a terminal, so this page has one too. Type <code>help</code>.</p>
+      </div>
+      <div class="term reveal">
+        <div class="term-top"><i></i><i></i><i></i><span>guest@xlydevs: ~</span></div>
+        <div class="term-body" id="term-body">
+          <div id="term-out">
+            <p class="dim">xlydevs shell — type <span class="hl">help</span> and press Enter.</p>
+            <p class="no-js-only"><span class="ps">guest@xlydevs<b>:~$</b></span> ls projects
+openlive  toktop  talkable  8th  wts-createstickers</p>
+          </div>
+          <label class="term-line"><span class="ps">guest@xlydevs<b>:~$</b></span><span class="sr-only">Command</span><input id="term-in" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+        </div>
+      </div>
+      <div class="chips js-only" aria-label="Try a command">
+        <button type="button" data-cmd="whoami">whoami</button>
+        <button type="button" data-cmd="ls projects">ls projects</button>
+        <button type="button" data-cmd="cat talkable">cat talkable</button>
+        <button type="button" data-cmd="stack">stack</button>
+        <button type="button" data-cmd="sudo hire carlos">sudo hire carlos</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 CONTACT -->
+  <section class="section contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap reveal">
+      <p class="eyebrow"><b>05</b> contact</p>
+      <h2 id="contact-title">Let's build<br>something<span>.</span></h2>
+      <p>I'm looking for my first job as a developer: a junior role or an internship. If you liked something here, write to me.</p>
+      <div class="mail"><a href="mailto:xlydevs@gmail.com">xlydevs@gmail.com</a><button type="button" id="copy" class="js-only">copy</button></div>
+      <div class="ctas">
+        <a class="btn" href="https://github.com/xlydevs">github.com/xlydevs ↗</a>
+      </div>
+    </div>
+  </section>
+
 </main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 xlydevs · MIT-licensed projects</span>
+    <span>No cookies, no analytics, no external requests · <a href="openlive/privacy.html">openlive privacy policy</a> · <a href="https://github.com/xlydevs/xlydevs.github.io">source of this page</a></span>
+  </div>
+</footer>
+
 </body>
 </html>
