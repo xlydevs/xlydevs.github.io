@@ -13,8 +13,11 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="demos.css">
 <script>document.documentElement.classList.add("js")</script>
 <script src="main.js" defer></script>
+<script src="terminal.js" defer></script>
+<script src="demos.js" defer></script>
 </head>
 <body class="home">
 
@@ -95,21 +98,8 @@
               <a href="https://pypi.org/project/openlive/">PyPI</a>
             </div>
           </div>
-          <div class="viz" role="img" aria-label="Illustration: a terminal list of live channels with a rewind bar">
-            <div class="win" aria-hidden="true">
-              <div class="win-top"><i></i><i></i><i></i><span>openlive — Following</span><em>● 6 live</em></div>
-              <div class="ol-chips"><b>Following</b><b>Browse</b><b>Search</b><b>TW</b><b>KI</b><b>YT</b></div>
-              <div class="ol-rows">
-                <div><i></i><span>TW</span><span>channel_one</span><u>Just Chatting</u><s>2h14</s></div>
-                <div><i></i><span>YT</span><span>channel_two</span><u>Science</u><s>0h41</s></div>
-                <div><i></i><span>KI</span><span>channel_three</span><u>Music</u><s>5h02</s></div>
-                <div><i></i><span>TW</span><span>channel_four</span><u>Retro games</u><s>1h20</s></div>
-                <div><i></i><span>YT</span><span>channel_five</span><u>Podcast</u><s>0h12</s></div>
-                <div><i></i><span>KI</span><span>channel_six</span><u>Chess</u><s>3h47</s></div>
-              </div>
-              <div class="ol-play"><span>← rewind</span><div class="ol-track"></div><span class="ol-live">LIVE</span></div>
-            </div>
-            <span class="viz-label">illustration</span>
+          <div class="viz demo" data-demo="openlive" role="region" aria-label="Interactive demo of openlive: a live list you can filter, sort and play, with rewind and chat.">
+            <p class="viz-fallback">click a channel to watch it. The interactive demo needs JavaScript.</p>
           </div>
         </article>
 
@@ -130,20 +120,8 @@
               <a href="https://github.com/xlydevs/toktop/releases/latest">Latest release</a>
             </div>
           </div>
-          <div class="viz" role="img" aria-label="Illustration: a yearly heatmap and daily token bars">
-            <div class="win" aria-hidden="true">
-              <div class="win-top"><i></i><i></i><i></i><span>toktop — Usage</span><em>demo data</em></div>
-              <div class="tk-body">
-                <div class="tk-kpis">
-                  <div><b>12.8M</b><span>tokens · 30 days</span></div>
-                  <div><b>9</b><span>models</span></div>
-                  <div><b>3</b><span>sources</span></div>
-                </div>
-                <div class="heat" id="heat"></div>
-                <div class="tk-bars" id="bars"></div>
-              </div>
-            </div>
-            <span class="viz-label">illustration · made-up numbers</span>
+          <div class="viz demo" data-demo="toktop" role="region" aria-label="Interactive demo of toktop: token usage by period and source, made-up numbers.">
+            <p class="viz-fallback">change the period, switch sources, hover the charts. The interactive demo needs JavaScript.</p>
           </div>
         </article>
 
@@ -164,14 +142,8 @@
               <a href="https://github.com/xlydevs/talkable/releases/latest">Download</a>
             </div>
           </div>
-          <div class="viz" role="img" aria-label="Illustration: a held key, a voice waveform and the typed text">
-            <div class="tb" aria-hidden="true">
-              <div class="key"><kbd>fn</kbd> hold to talk</div>
-              <div class="wave" id="wave"></div>
-              <div class="tb-text" id="tb-text">Talk. It types.</div>
-              <div class="tb-note">● on-device · offline</div>
-            </div>
-            <span class="viz-label">illustration</span>
+          <div class="viz demo" data-demo="talkable" role="region" aria-label="Interactive demo of talkable: hold to dictate, the text lands in the editor.">
+            <p class="viz-fallback">press and hold. The interactive demo needs JavaScript.</p>
           </div>
         </article>
 
@@ -192,13 +164,8 @@
               <a href="https://github.com/xlydevs/8th/releases/latest/download/8th.apk">Download APK</a>
             </div>
           </div>
-          <div class="viz" role="img" aria-label="Illustration: a phone playing music with synced lyrics">
-            <div class="phone" aria-hidden="true">
-              <div class="disc"></div>
-              <div class="lyrics" id="lyrics"><div><p>&nbsp;</p><p class="on">no streaming, no accounts</p><p>just the files you own</p><p>every line in time</p><p>even offline</p><p>your music, as it is</p></div></div>
-              <div class="ctrl"><span>⏮</span><b>▶</b><span>⏭</span></div>
-            </div>
-            <span class="viz-label">illustration</span>
+          <div class="viz demo" data-demo="eighth" role="region" aria-label="Interactive demo of 8th: a music player with dynamic colour and synced lyrics.">
+            <p class="viz-fallback">play, skip, open the lyrics. The interactive demo needs JavaScript.</p>
           </div>
         </article>
 
@@ -218,13 +185,8 @@
               <a href="https://github.com/xlydevs/wts-createstickers">Source</a>
             </div>
           </div>
-          <div class="viz" role="img" aria-label="Illustration: a chat where a link becomes a sticker">
-            <div class="chat" aria-hidden="true">
-              <div class="msg me m1">look at this <u>x.com/…/status/…</u></div>
-              <div class="msg bot m2 poll"><b>Keep the sound?</b><span>Yes <i>●</i></span><span>No</span></div>
-              <div class="sticker"></div>
-            </div>
-            <span class="viz-label">illustration</span>
+          <div class="viz demo" data-demo="stickers" role="region" aria-label="Interactive demo of wts-createstickers: send something and get a sticker back.">
+            <p class="viz-fallback">send a photo or a link. The interactive demo needs JavaScript.</p>
           </div>
         </article>
 
@@ -305,10 +267,10 @@ openlive  toktop  talkable  8th  wts-createstickers</p>
         </div>
       </div>
       <div class="chips js-only" aria-label="Try a command">
-        <button type="button" data-cmd="whoami">whoami</button>
-        <button type="button" data-cmd="ls projects">ls projects</button>
-        <button type="button" data-cmd="cat talkable">cat talkable</button>
-        <button type="button" data-cmd="stack">stack</button>
+        <button type="button" data-cmd="help">help</button>
+        <button type="button" data-cmd="neofetch">neofetch</button>
+        <button type="button" data-cmd="pip install openlive">pip install openlive</button>
+        <button type="button" data-cmd="cat .secret">cat .secret</button>
         <button type="button" data-cmd="sudo hire carlos">sudo hire carlos</button>
       </div>
     </div>
@@ -331,8 +293,8 @@ openlive  toktop  talkable  8th  wts-createstickers</p>
 
 <footer>
   <div class="wrap">
-    <span>© 2026 xlydevs · MIT-licensed projects</span>
-    <span>No cookies, no analytics, no external requests · <a href="openlive/privacy.html">openlive privacy policy</a> · <a href="https://github.com/xlydevs/xlydevs.github.io">source of this page</a></span>
+    <span>© 2026 xlydevs · MIT-licensed projects · <span class="js-inline">press <kbd>1</kbd>–<kbd>5</kbd> to jump, like in a TUI</span></span>
+    <span>No cookies, no analytics, no external requests · <a href="https://github.com/xlydevs/xlydevs.github.io">source of this page</a></span>
   </div>
 </footer>
 

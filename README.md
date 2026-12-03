@@ -11,7 +11,9 @@ external requests: fonts are self-hosted. The page works with JavaScript off.
 | File | What it is |
 |---|---|
 | `index.html` | Home: hero, projects, approach, stack, an interactive terminal and contact. |
-| `main.js` | Hero dot field, terminal, scroll reveals and the project mock-up animations. |
+| `main.js` | Hero dot field, smooth scroll, keys 1–5 for the sections, scroll reveals. |
+| `terminal.js` | The pretend shell in section 04, easter eggs included. |
+| `demos.js`, `demos.css` | Interactive demos of each project, modelled on the real apps (made-up data). |
 | `assets/` | Favicon and self-hosted fonts (Bricolage Grotesque, JetBrains Mono; OFL licences beside them). |
 | `openlive/index.html` | Short page for openlive. |
 | `openlive/privacy.html` | openlive privacy policy. |
@@ -21,8 +23,9 @@ external requests: fonts are self-hosted. The page works with JavaScript off.
 ## Add a project
 
 1. Copy an `<article class="project …">` in `index.html` and change the number, name, version, tagline, three
-   features, tags and links. Give it a hue class (`.project.<name> { --hue: … }` in `style.css`) and a mock-up in `.viz`.
-2. Add it to `projects` in the terminal in `main.js`, to the stack section if it adds a language, and to the
+   features, tags and links. Give it a hue class (`.project.<name> { --hue: … }` in `style.css`) and a demo: a
+   `<div class="viz demo" data-demo="<name>">` plus a builder function in `demos.js`.
+2. Add it to `projects` in `terminal.js`, to the stack section if it adds a language, and to the
    `description` meta tag.
 3. Commit and push to `master`; Pages deploys on its own.
 
