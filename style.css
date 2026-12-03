@@ -184,6 +184,8 @@ footer { color: var(--muted); font-size: .9rem; margin-top: var(--s6); border-to
   border: 1px solid var(--border); box-shadow: 0 40px 80px -40px #000, inset 0 1px 0 #ffffff08;
   transition: border-color .4s, transform .6s var(--ease);
 }
+/* 8th shows two phones: a square frame keeps their text readable */
+.eighth .viz { aspect-ratio: 1; }
 .project:hover .viz { border-color: color-mix(in srgb, var(--hue) 45%, var(--border)); }
 .viz-label { position: absolute; right: var(--s2); bottom: var(--s1); font: .65rem var(--mono); color: var(--faint); letter-spacing: .08em; text-transform: uppercase; }
 
@@ -283,7 +285,7 @@ kbd { font-family: var(--mono); font-size: .85em; border: 1px solid var(--border
 @media (max-width: 640px) {
   .bar nav { display: none; }
   .status { margin-left: auto; }
-  .viz { aspect-ratio: auto; height: 30rem; }
+  .viz, .eighth .viz { aspect-ratio: auto; height: 30rem; }
   .term-body { height: 22rem; padding: var(--s2); font-size: .82rem; }
   .mail { flex-direction: column; padding: var(--s2); border-radius: var(--radius-lg); gap: var(--s1); }
   .section-head { margin-bottom: var(--s5); }

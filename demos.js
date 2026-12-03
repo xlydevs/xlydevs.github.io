@@ -421,17 +421,46 @@
   }
 
   /* ==================================================================== 8th */
+  // Two phones running 8th's real screens: the library (left) and the player (right).
+  // Layout, sizes and colours follow the Compose code; the songs and covers are made up.
   function eighth(root) {
-    const songs = [
-      { t: "Paper Planets", a: "Nora Vale", al: "Low Orbit", c1: "#ff6b6b", c2: "#5b21b6", art: 0, d: 202, ly: ["folded the night into a paper plane", "threw it past the streetlight rain", "it caught the wind above the trains", "and wrote your name in a vapour chain", "we were small and it was enough", "the sky was cheap, the air was rough", "but every star was close enough", "to keep in a pocket, to carry up"] },
-      { t: "Glasshouse", a: "The Quiet Hours", al: "Glasshouse", c1: "#2dd4bf", c2: "#1e3a8a", art: 1, d: 187, ly: ["morning walks in through the glass", "dust is dancing, let it pass", "every plant leans to the light", "so do I, so do I", "nothing here is meant to last", "that's the beauty of the glass", "you can see the weather coming", "and still choose to stay inside"] },
-      { t: "Sunday Static", a: "Milo Reyes", al: "Static Bloom", c1: "#f59e0b", c2: "#9d174d", art: 2, d: 224, ly: ["the radio hums between the songs", "a little static, nothing wrong", "coffee's cold and the day is long", "and I don't mind, I don't mind", "turn the dial, find a voice", "somebody singing out of choice", "Sunday sounds like making noise", "and I don't mind at all"] },
-      { t: "Night Bus", a: "Kaito & the Lanterns", al: "Last Stop", c1: "#60a5fa", c2: "#312e81", art: 3, d: 195, ly: ["window seat on the last night bus", "the city blinking just for us", "headphones on and the world can wait", "we'll be home, we'll be late", "orange lights in a sleepy row", "every stop that we don't know", "if it never ends, that's fine", "I've got this song and your hand in mine"] },
-      { t: "Lemon Tide", a: "Inés Mar", al: "Saltwater", c1: "#facc15", c2: "#15803d", art: 4, d: 178, ly: ["salt in my hair and a lemon sky", "the tide comes in, we let it by", "sandals in hand, we walk the line", "where the water meets the time", "summer speaks in slower words", "listen close to the seabirds", "everything is gold and blue", "and nothing's left to do"] },
-      { t: "Slow Fire", a: "Odd Weather", al: "Slow Fire", c1: "#fb7185", c2: "#7c2d12", art: 5, d: 241, ly: ["keep it low, keep it slow", "a fire you don't have to show", "warmth that doesn't need a name", "burning steady all the same", "hands around a coffee cup", "we don't need to light it up", "some things grow by staying small", "slow fire, that's all"] },
-    ];
-    const artCss = s => {
-      const { c1, c2 } = s;
+    const L = {
+      papers: ["folded the night into a paper plane", "threw it past the streetlight rain", "it caught the wind above the trains", "and wrote your name in a vapour chain", "we were small and it was enough", "the sky was cheap, the air was rough", "but every star was close enough", "to keep in a pocket, to carry up"],
+      glass: ["morning walks in through the glass", "dust is dancing, let it pass", "every plant leans to the light", "so do I, so do I", "nothing here is meant to last", "that's the beauty of the glass", "you can see the weather coming", "and still choose to stay inside"],
+      sunday: ["the radio hums between the songs", "a little static, nothing wrong", "coffee's cold and the day is long", "and I don't mind, I don't mind", "turn the dial, find a voice", "somebody singing out of choice", "Sunday sounds like making noise", "and I don't mind at all"],
+      bus: ["window seat on the last night bus", "the city blinking just for us", "headphones on and the world can wait", "we'll be home, we'll be late", "orange lights in a sleepy row", "every stop that we don't know", "if it never ends, that's fine", "I've got this song and your hand in mine"],
+      lemon: ["salt in my hair and a lemon sky", "the tide comes in, we let it by", "sandals in hand, we walk the line", "where the water meets the time", "summer speaks in slower words", "listen close to the seabirds", "everything is gold and blue", "and nothing's left to do"],
+      fire: ["keep it low, keep it slow", "a fire you don't have to show", "warmth that doesn't need a name", "burning steady all the same", "hands around a coffee cup", "we don't need to light it up", "some things grow by staying small", "slow fire, that's all"],
+      field: ["tractor lights across the hill", "the modem hums, the night is still", "we wired the barn with paper stars", "and played the radio in the cars", "nobody here has heard of us", "and honestly that's fine by us", "the crickets keep a perfect time", "we borrow it for every line"],
+      grey: ["the kettle sings before I do", "the window's painted grey and blue", "a pencil sketch of yesterday", "I leave it there, I let it stay", "no colour yet, no need to rush", "the morning speaks a little hush", "and every shade of grey I know", "is just the light before the glow"],
+      copper: ["copper sun on the harbour wall", "the gulls are loud, they know it all", "we split an orange on the pier", "and wait for evening to appear", "the lighthouse blinks a slower song", "we hum along, we hum along", "if the tide comes for our shoes", "we'll just walk home with nothing to lose"],
+    };
+    // album, artist, main colour, second colour, cover style, tracks [title, seconds, lyrics?, artist?]
+    const albums = [
+      ["Low Orbit", "Nora Vale", "#ff6b6b", "#5b21b6", 0, [["Paper Planets", 202, L.papers], ["Gravity Well", 187], ["Satellites", 214]]],
+      ["Glasshouse", "The Quiet Hours", "#2dd4bf", "#1e3a8a", 1, [["Glasshouse", 187, L.glass], ["Fern Light", 176], ["Condensation", 231]]],
+      ["Static Bloom", "Milo Reyes", "#f59e0b", "#9d174d", 2, [["Sunday Static", 224, L.sunday], ["Dial Tone", 198], ["Pollen", 205]]],
+      ["Last Stop", "Kaito & the Lanterns", "#60a5fa", "#312e81", 3, [["Night Bus", 195, L.bus], ["Terminal", 210], ["Overpass", 183]]],
+      ["Saltwater", "Inés Mar", "#facc15", "#15803d", 4, [["Lemon Tide", 178, L.lemon], ["Seabirds", 192], ["Low Sun", 220]]],
+      ["Slow Fire", "Odd Weather", "#fb7185", "#7c2d12", 5, [["Slow Fire", 241, L.fire], ["Embers", 204], ["Woodsmoke", 189]]],
+      ["Neon Pastoral", "Juno Park", "#a78bfa", "#0f766e", 6, [["Field Lights", 199, L.field, "Juno Park feat. Ash"], ["Field Notes", 181], ["Afterglow", 226]]],
+      ["Paper Moons", "Ada Lune", "#e5e7eb", "#3f3f46", 7, [["Grey Morning", 207, L.grey], ["Pencil", 174], ["Moth", 196]]],
+      ["Copper Coast", "Rafa Solís", "#fb923c", "#1e293b", 8, [["Copper Coast", 216, L.copper], ["Lighthouse", 201], ["Undertow", 238]]],
+      ["Blue Hour", "Mara Kell", "#38bdf8", "#0c4a6e", 9, [["Blue Hour", 212], ["Streetlamp", 185], ["Five to Six", 197]]],
+      ["Orchard", "Fennel & Rye", "#84cc16", "#78350f", 10, [["Windfall", 190], ["Cider", 203], ["Ladder", 176]]],
+      ["Midnight Arcade", "Pixel Saints", "#f472b6", "#1e1b4b", 11, [["Insert Coin", 168], ["High Score", 209], ["Continue?", 181]]],
+    ].map(([al, a, c1, c2, art, tr], ai) => ({ ai, al, a, c1, c2, art, tr }));
+    const S = [];
+    albums.forEach(A => { A.ids = A.tr.map(([t, d, ly, a]) => (S.push({ id: S.length, t, d, ly, a: a || A.a, A }), S.length - 1)); });
+    const byTitle = t => S.find(s => s.t === t).id;
+    const playlists = [
+      ["Late drives", ["Night Bus", "Copper Coast", "Slow Fire", "Overpass", "Undertow", "Terminal"]],
+      ["Sunday morning", ["Sunday Static", "Grey Morning", "Glasshouse", "Lemon Tide"]],
+      ["Focus", ["Satellites", "Fern Light", "Pencil", "Field Notes", "Dial Tone", "Moth", "Low Sun"]],
+    ].map(([n, ts]) => ({ n, ids: ts.map(byTitle) }));
+
+    const artCss = A => {
+      const { c1, c2 } = A;
       return [
         `radial-gradient(circle at 50% 62%, #fff8 0 15%, transparent 15.5%), radial-gradient(circle at 50% 62%, ${c1} 0 24%, transparent 24.5%), linear-gradient(180deg, ${c2} 0 62%, #0b0b0d 62% 64%, ${c1}55 64%)`,
         `repeating-radial-gradient(circle at 30% 70%, ${c1} 0 6%, ${c2} 6% 12%)`,
@@ -439,85 +468,430 @@
         `radial-gradient(circle at 70% 30%, #fff 0 2%, transparent 2.5%), radial-gradient(circle at 25% 20%, #fff 0 1.2%, transparent 1.6%), conic-gradient(from 200deg at 50% 110%, ${c2}, ${c1}, ${c2})`,
         `radial-gradient(40% 40% at 30% 35%, ${c1} 0 98%, transparent), radial-gradient(35% 35% at 70% 65%, #fff6 0 98%, transparent), linear-gradient(160deg, ${c2}, ${c1})`,
         `radial-gradient(circle, ${c1} 0 22%, transparent 23%) 0 0 / 25% 25%, linear-gradient(${c2}, ${c2})`,
-      ][s.art];
+        `radial-gradient(circle at 50% 50%, #0b0b0d 0 9%, transparent 9.5%), conic-gradient(from 45deg, ${c1} 0 25%, ${c2} 0 50%, ${c1} 0 75%, ${c2} 0) 0 0 / 33.34% 33.34%`,
+        `radial-gradient(circle at 62% 38%, #f4f4f5 0 17%, transparent 17.5%), radial-gradient(circle at 55% 43%, #27272a 0 20%, transparent 20.5%), radial-gradient(circle at 62% 38%, #fff3 0 24%, transparent 24.5%), linear-gradient(${c2}, #18181b)`,
+        `radial-gradient(circle at 50% 58%, #fde68a 0 15%, transparent 15.5%), repeating-linear-gradient(180deg, transparent 0 4%, #ffffff1f 4% 5%) 0 100% / 100% 42% no-repeat, linear-gradient(180deg, ${c1} 0 58%, ${c2} 58%)`,
+        `linear-gradient(transparent 63%, #e0f2fe 63% 64%, transparent 64%), radial-gradient(130% 70% at 50% 100%, ${c1} 0 25%, transparent 62%), linear-gradient(${c2}, #020617)`,
+        `radial-gradient(circle at 30% 38%, ${c1} 0 12%, transparent 12.5%), radial-gradient(circle at 66% 52%, ${c1} 0 10%, transparent 10.5%), radial-gradient(circle at 44% 74%, #f59e0b 0 9%, transparent 9.5%), linear-gradient(135deg, #fef3c7, #fcd9a8)`,
+        `linear-gradient(transparent 56%, ${c1} 56% 58%, transparent 58%), repeating-linear-gradient(90deg, transparent 0 9%, ${c1}40 9% 10%), repeating-linear-gradient(0deg, transparent 0 9%, ${c1}40 9% 10%), linear-gradient(${c2}, #000)`,
+      ][A.art];
     };
-    let i = 0, pos = 0, playing = false, shuffle = false, repeat = false, visible = false, lastLine = -1;
-    const LINE = 5; // seconds per lyric line in the demo
+    // The aura is the cover's main colour; grey covers get a neutral grey (pickCoverColor).
+    // The accent keeps the hue but is brightened to read on black (EighthTheme.accent).
+    function hsv(hex) {
+      const [r, g, b] = [1, 3, 5].map(k => parseInt(hex.slice(k, k + 2), 16) / 255);
+      const mx = Math.max(r, g, b), d = mx - Math.min(r, g, b);
+      let h = 0;
+      if (d) { h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h = (h * 60 + 360) % 360; }
+      return [h, mx ? d / mx : 0, mx];
+    }
+    const aura = A => (hsv(A.c1)[1] < 0.18 ? "#d1d1d6" : A.c1);
+    function accent(A) {
+      let [h, s, v] = hsv(A.c1);
+      if (s < 0.18) return "#d1d1d6";
+      s = Math.min(s, 0.75); v = Math.max(v, 0.85);
+      const l = v * (1 - s / 2), sl = l === 0 || l === 1 ? 0 : (v - l) / Math.min(l, 1 - l);
+      return `hsl(${h.toFixed(0)} ${(sl * 100).toFixed(0)}% ${(l * 100).toFixed(0)}%)`;
+    }
+
+    const I = {
+      search: '<svg viewBox="0 0 24 24"><path d="M10 3a7 7 0 0 1 5.6 11.2l4.6 4.6-1.4 1.4-4.6-4.6A7 7 0 1 1 10 3Zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/></svg>',
+      dl: '<svg viewBox="0 0 24 24"><path d="M11 4h2v8.2l3.1-3.1 1.4 1.4L12 16l-5.5-5.5 1.4-1.4 3.1 3.1V4ZM5 18h14v2H5z"/></svg>',
+      vmore: '<svg viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="18.5" r="1.9"/></svg>',
+      album: '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18Zm0 6.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg>',
+      lists: '<svg viewBox="0 0 24 24"><path d="M3 6h12v2H3zm0 4h12v2H3zm0 4h8v2H3zm13-1v6l5-3z"/></svg>',
+      check: '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm-1.2 13.6 6.3-6.3-1.4-1.4-4.9 4.9-2.3-2.3-1.4 1.4 3.7 3.7Z"/></svg>',
+      chev: '<svg viewBox="0 0 24 24"><path d="M9.4 6.6 14.8 12l-5.4 5.4L8 16l4-4-4-4 1.4-1.4Z"/></svg>',
+      person: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6H4Z"/></svg>',
+      x: '<svg viewBox="0 0 24 24"><path d="m6.4 5 5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4 6.4 5Z"/></svg>',
+      plus: '<svg viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>',
+      minus: '<svg viewBox="0 0 24 24"><path d="M5 11h14v2H5z"/></svg>',
+      reset: '<svg viewBox="0 0 24 24"><path d="M12 5V2L8 6l4 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7Z"/></svg>',
+      one: '<svg viewBox="0 0 24 24"><path d="M7 7h10V4l4 4-4 4V9H7a2 2 0 0 0-2 2v1H3v-1a4 4 0 0 1 4-4Zm10 10H7v3l-4-4 4-4v3h10a2 2 0 0 0 2-2v-1h2v1a4 4 0 0 1-4 4Z"/><path d="M11.2 10.2h1.6v4.6h-1.4v-3.1l-.9.3V10.8z"/></svg>',
+      disc: '<svg viewBox="0 0 24 24"><g transform="rotate(-38 12 12)"><ellipse cx="12" cy="12" rx="8.6" ry="6.6" fill="#fff"/><ellipse cx="12" cy="12" rx="2.9" ry="2.2" fill="var(--aura)"/><ellipse cx="12" cy="12" rx="1.1" ry=".85" fill="#fff"/></g></svg>',
+      status: '<svg viewBox="0 0 54 12"><path d="M1 10h2v1H1zM5 8h2v3H5zM9 5h2v6H9zM13 2h2v9h-2z"/><path d="M20 5.2a8 8 0 0 1 11 0l-1.3 1.4a6 6 0 0 0-8.4 0L20 5.2Zm2.7 2.8a4.2 4.2 0 0 1 5.6 0L25.5 11 22.7 8Z"/><rect x="36" y="2" width="15" height="8.5" rx="2" fill="none" stroke="currentColor" stroke-width="1"/><rect x="37.6" y="3.6" width="10" height="5.3" rx=".8"/><rect x="52" y="4.6" width="1.4" height="3.3" rx=".6"/></svg>',
+    };
+    const eq = '<span class="eq"><i></i><i></i><i></i></span>';
+    const sb = `<div class="e8-sb"><span class="clock">${hhmm()}</span><i class="cam"></i>${I.status}</div>`;
+    const thumb = (A, cls = "th") => `<span class="${cls}" style="background:${artCss(A)}"></span>`;
+    const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+    const seekHtml = `<div class="e8-seek"><div class="trk"><i></i></div><div class="times"><span class="cur">0:00</span><span class="dur">0:00</span></div></div>`;
+
     root.innerHTML = `
-      <div class="e8 paused" style="--a1:${songs[0].c1};--a2:${songs[0].c2}">
-        <div class="e8-lib"><h5>Albums <small>${songs.length} albums</small></h5>
-          <div class="e8-grid">${songs.map((s, k) => `<button data-k="${k}"><span class="art" style="background:${artCss(s)}"></span><b>${esc(s.al)}</b><span>${esc(s.a)}</span></button>`).join("")}</div></div>
-        <div class="e8-phone" tabindex="0" aria-label="8th demo. Space plays or pauses, arrows skip, l opens the lyrics.">
-          <div class="e8-aura"></div>
-          <div class="e8-sb"><span class="clock">${hhmm()}</span><span>▮▮▮ ◔</span></div>
-          <div class="e8-head"><button class="e8-glass" aria-label="Minimise">${icon.down}</button>
-            <div class="e8-from"><small>PLAYING FROM</small><b class="al"></b></div><button class="e8-glass" aria-label="More">${icon.more}</button></div>
-          <div class="e8-stage"><div class="e8-cover"></div><div class="e8-lyrics" data-wheel><div></div></div></div>
-          <div class="e8-meta"><div style="min-width:0"><b class="t"></b><span class="a"></span></div></div>
-          <div class="e8-seek"><div class="bar"><i></i></div><div class="e8-times"><span class="cur">0:00</span><span class="dur"></span></div></div>
-          <div class="e8-tr"><button class="e8-glass sh" aria-label="Shuffle">${icon.shuffle}</button><button class="skip prev" aria-label="Previous">${icon.prev}</button>
-            <button class="big pp" aria-label="Play">${icon.play}</button><button class="skip next" aria-label="Next">${icon.next}</button><button class="e8-glass rp" aria-label="Repeat">${icon.repeat}</button></div>
-          <div class="e8-pills"><button class="e8-pill ly">${icon.lyrics}Lyrics</button><button class="e8-pill qu">${icon.queue}Queue</button></div>
-          <div class="e8-queue" data-wheel><h6>Up next <span class="dim">${songs.length} songs</span></h6><div class="list"></div></div>
+      <div class="e8">
+        <div class="e8p lib"><div class="e8-scr">
+          <div class="e8-lbd"><div class="art"></div></div>
+          ${sb}
+          <header class="e8-hd"><span class="logo">${I.disc}</span><b>8th</b><span class="sp"></span>
+            <button class="selsh" aria-label="Shuffle the selected albums">${icon.shuffle}<small></small></button>
+            <div class="e8-tb glass"><button class="b-search" aria-label="Search">${I.search}</button><button class="b-all" aria-label="Shuffle all">${icon.shuffle}</button><button class="b-dl" aria-label="Download from YouTube">${I.dl}</button><button class="b-menu" aria-label="Menu">${I.vmore}</button></div></header>
+          <div class="e8-tabs glass" style="--t:1"><i class="ind"></i>
+            <button data-t="0">${I.lists}Playlists</button><button data-t="1" class="on">${I.album}Albums</button><button data-t="2">${icon.queue}Queue</button></div>
+          <label class="e8-search glass">${I.search}<input type="text" placeholder="Songs, artists, albums, lyrics" aria-label="Search the library"><button class="b-close" aria-label="Close search">${I.x}</button></label>
+          <div class="e8-pages">
+            <div class="track" style="--t:1">
+              <section class="pg pl"></section>
+              <section class="pg al"><div class="grid"></div></section>
+              <section class="pg qv"><div class="qhead"><span><small>QUEUE</small><b class="qlabel"></b></span><button class="g34 qsh" aria-label="Shuffle queue">${icon.shuffle}</button></div><div class="rows"></div></section>
+            </div>
+            <div class="results"></div>
+          </div>
+          <div class="e8-mini"><div class="mi">${thumb(albums[0])}<span class="tx"><b></b><small></small></span></div>
+            <button class="m-prev" aria-label="Previous">${icon.prev}</button><button class="m-pp" aria-label="Play">${icon.play}</button><button class="m-next" aria-label="Next">${icon.next}</button><i class="mp"><b></b></i></div>
+          <div class="e8-menu"></div>
+          <div class="e8-scrim"></div>
+          <div class="e8-sheet albsheet"><i class="grab"></i><div class="in"></div></div>
+          <div class="e8-toast"></div>
+          <i class="e8-nav"></i>
+        </div></div>
+
+        <div class="e8p ply" tabindex="0" aria-label="8th player. Space plays or pauses, arrows skip, l opens the lyrics, q the queue.">
+          <div class="e8-scr">
+            <div class="e8-bd"><i class="aura"></i><i class="veil"></i></div>
+            ${sb}
+            <div class="e8-v v-player">
+              <div class="e8-top"><button class="g38" aria-label="Minimise">${icon.down}</button><button class="from"><small>PLAYING FROM</small><b></b></button><span class="g38 ghost"></span></div>
+              <div class="body">
+                <span class="grow"></span>
+                <div class="car"><div class="cov"></div><b class="tt"></b><span class="ar"><span></span>${I.chev}</span></div>
+                ${seekHtml}
+                <div class="e8-tr"><button class="g42 sh" aria-label="Shuffle">${icon.shuffle}</button><button class="skip prev" aria-label="Previous">${icon.prev}</button>
+                  <button class="big pp" aria-label="Play">${icon.play}</button><button class="skip next" aria-label="Next">${icon.next}</button><button class="g42 rp" aria-label="Repeat: off">${icon.repeat}</button></div>
+                <span class="grow"></span>
+                <div class="pills"><button class="pill ly">${icon.lyrics}Lyrics</button><button class="pill qu">${icon.queue}<span>Queue</span></button></div>
+              </div>
+            </div>
+            <div class="e8-v v-lyrics">
+              <div class="e8-top"><button class="g38 back" aria-label="Back to the player">${icon.down}</button><div class="lt">${thumb(albums[0])}<span><b></b><small></small></span></div><span class="g38 ghost"></span></div>
+              <div class="lyr" data-wheel><div class="ln"></div></div>
+              <div class="empty">${icon.lyrics}<b>No lyrics yet</b><small>8th looks them up once and keeps them offline in 8th_lrc/.</small></div>
+              <div class="sync glass"><button class="s-minus" aria-label="Lyrics 0.1 s earlier">${I.minus}</button><span>sync <b>+0.0 s</b></span><button class="s-plus" aria-label="Lyrics 0.1 s later">${I.plus}</button><button class="s-reset" aria-label="Reset sync">${I.reset}</button></div>
+              <div class="ctl">${seekHtml}<div class="row"><button class="skip prev" aria-label="Previous">${icon.prev}</button><button class="big pp" aria-label="Play">${icon.play}</button><button class="skip next" aria-label="Next">${icon.next}</button></div></div>
+            </div>
+            <div class="e8-scrim"></div>
+            <div class="e8-sheet qsheet"><i class="grab"></i><div class="qhead"><span><small>QUEUE</small><b class="qlabel"></b></span><button class="g34 qsh" aria-label="Shuffle queue">${icon.shuffle}</button></div><div class="rows"></div></div>
+            <i class="e8-nav"></i>
+          </div>
         </div>
       </div>
-      <span class="demo-hint">play, skip, open the lyrics</span>
+      <span class="demo-hint">tap an album, swipe the cover, open the lyrics</span>
       <span class="viz-label">illustration · made-up songs</span>`;
-    const app = q(".e8", root), phone = q(".e8-phone", root), lyr = q(".e8-lyrics div", root);
-    const mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-    function load(k, keepPlaying = true) {
-      i = (k + songs.length) % songs.length; pos = 0; lastLine = -1;
-      const s = songs[i];
-      app.style.setProperty("--a1", s.c1); app.style.setProperty("--a2", s.c2);
-      q(".e8-cover", root).style.background = artCss(s);
-      q(".t", root).textContent = s.t; q(".a", root).textContent = s.a; q(".al", root).textContent = s.al;
-      q(".dur", root).textContent = mmss(s.d);
-      lyr.innerHTML = s.ly.map((l, n) => `<p data-n="${n}">${esc(l)}</p>`).join("") + "<p>♪</p>";
-      qa(".e8-grid button", root).forEach((b, n) => b.classList.toggle("on", n === i));
-      q(".list", root).innerHTML = songs.map((x, n) => `<button data-k="${n}" class="${n === i ? "on" : ""}"><span class="art" style="background:${artCss(x)}"></span><span><b>${esc(x.t)}</b><span>${esc(x.a)}</span></span></button>`).join("");
-      if (keepPlaying) setPlaying(playing); paint();
+
+    const e8 = q(".e8", root), lib = q(".lib", root), ply = q(".ply", root);
+    const libScr = q(".e8-scr", lib), plyScr = q(".e8-scr", ply);
+    let queue = [], orig = [], qi = 0, label = "", pos = 0, playing = false, shuffle = false, loop = 0, offset = 0;
+    let tab = 1, sel = new Set(), visible = false, lastLine = -2, cols = 0, scrub = null, sheetAlbum = -1;
+    const cur = () => S[queue[qi]];
+    const lines = s => (s.ly ? ["♪", ...s.ly] : null);
+    const lineAt = (s, t) => { if (!s.ly) return -1; const k = Math.floor((t + offset - 4) / 5) + 1; return Math.max(0, Math.min(s.ly.length, k)); };
+    const shuffled = a => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+
+    /* ---- playback ---- */
+    function play(ids, at, lbl, { mix = false, start = true } = {}) {
+      orig = ids.slice(); label = lbl; shuffle = mix;
+      if (mix) { queue = [ids[at], ...shuffled(ids.filter((_, k) => k !== at))]; qi = 0; } else { queue = ids.slice(); qi = at; }
+      pos = 0; render(); setPlaying(start);
     }
-    function setPlaying(v) { playing = v; app.classList.toggle("paused", !v); const b = q(".pp", root); b.innerHTML = v ? icon.pause : icon.play; b.setAttribute("aria-label", v ? "Pause" : "Play"); }
+    function setShuffle(on) {
+      const id = queue[qi]; shuffle = on;
+      if (on) { queue = [id, ...shuffled(queue.filter(x => x !== id))]; qi = 0; } else { queue = orig.slice(); qi = Math.max(0, queue.indexOf(id)); }
+      renderQueue(); paintButtons();
+    }
+    function setPlaying(v) {
+      playing = v; e8.classList.toggle("paused", !v);
+      qa(".pp, .m-pp", root).forEach(b => { b.innerHTML = v ? icon.pause : icon.play; b.setAttribute("aria-label", v ? "Pause" : "Play"); b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); });
+    }
+    function skip(d, auto = false) {
+      if (auto && loop === 2) { pos = 0; lastLine = -2; return paint(); }
+      if (d > 0) {
+        if (qi < queue.length - 1) qi++; else if (loop === 1) qi = 0;
+        else { if (auto) { setPlaying(false); pos = 0; paint(); } return; }
+      } else {
+        if (!auto && pos > 3 && d === -1) { pos = 0; lastLine = -2; return paint(); }
+        if (qi > 0) qi--; else if (loop === 1) qi = queue.length - 1; else { pos = 0; return paint(); }
+      }
+      pos = 0; render();
+    }
+    function toQueue(k) { qi = k; pos = 0; render(); setPlaying(true); }
+
+    /* ---- drawing ---- */
+    function crossfade(host, bg) {
+      const n = document.createElement("div"); n.className = "art"; n.style.background = bg; n.style.opacity = 0;
+      host.prepend(n); requestAnimationFrame(() => requestAnimationFrame(() => { n.style.opacity = ""; }));
+      qa(".art", host).slice(1).forEach(o => { o.style.opacity = 0; setTimeout(() => o.remove(), 750); });
+    }
+    let shownSong = -1;
+    function render() {
+      const s = cur(), A = s.A;
+      e8.style.setProperty("--aura", aura(A)); e8.style.setProperty("--acc", accent(A));
+      if (shownSong !== s.id) {
+        if (shownSong < 0 || S[shownSong].A !== A) { crossfade(q(".e8-bd", ply), artCss(A)); crossfade(q(".e8-lbd", lib), artCss(A)); }
+        shownSong = s.id;
+      }
+      q(".cov", ply).style.background = artCss(A);
+      q(".tt", ply).textContent = s.t; q(".ar span", ply).textContent = s.a;
+      q(".from b", ply).textContent = label;
+      q(".lt .th", ply).style.background = artCss(A); q(".lt b", ply).textContent = s.t; q(".lt small", ply).textContent = s.a;
+      qa(".dur", ply).forEach(d => (d.textContent = mmss(s.d)));
+      q(".mi .th", lib).style.background = artCss(A); q(".mi b", lib).textContent = s.t; q(".mi small", lib).textContent = s.a;
+      const ls = lines(s);
+      plyScr.classList.toggle("nolyr", !ls);
+      q(".ln", ply).innerHTML = ls ? ls.map((l, n) => `<p data-n="${n}">${esc(l)}</p>`).join("") : "";
+      lastLine = -2;
+      renderGrid(); renderQueue(); if (sheetAlbum >= 0) renderAlbum(sheetAlbum); paintButtons(); paint();
+    }
+    function paintButtons() {
+      qa(".sh", ply).forEach(b => b.classList.toggle("on", shuffle));
+      qa(".qsh", root).forEach(b => b.classList.toggle("on", shuffle));
+      const rp = q(".rp", ply);
+      rp.classList.toggle("on", loop > 0); rp.innerHTML = loop === 2 ? I.one : icon.repeat;
+      rp.setAttribute("aria-label", ["Repeat: off", "Repeat: whole queue", "Repeat: this song"][loop]);
+      q(".qu span", ply).textContent = `Queue · ${qi + 1}/${queue.length}`;
+      q(".s-reset", ply).disabled = offset === 0;
+      q(".sync b", ply).textContent = `${offset >= 0 ? "+" : "−"}${Math.abs(offset).toFixed(1)} s`;
+    }
     function paint() {
-      const s = songs[i];
-      q(".e8-seek .bar", root).style.setProperty("--p", `${(pos / s.d) * 100}%`);
-      q(".cur", root).textContent = mmss(pos);
-      const n = Math.min(s.ly.length, Math.floor(pos / LINE));
-      if (n !== lastLine) {
+      const s = cur(), shown = scrub ? scrub.f * s.d : pos;
+      qa(".e8-seek", ply).forEach(k => {
+        k.style.setProperty("--p", `${(shown / s.d) * 100}%`); q(".cur", k).textContent = mmss(shown);
+      });
+      q(".mp b", lib).style.width = `${(pos / s.d) * 100}%`;
+      const n = lineAt(s, pos);
+      if (n !== lastLine && n >= 0) {
         lastLine = n;
-        qa("p", lyr).forEach((p, k) => p.classList.toggle("on", k === n));
-        const p = lyr.children[n]; if (p) lyr.style.transform = `translateY(${lyr.parentElement.clientHeight * 0.38 - p.offsetTop}px)`;
+        const box = q(".lyr", ply), ln = q(".ln", ply), ps = qa("p", ln);
+        ps.forEach((p, k) => { p.classList.toggle("on", k === n); p.classList.toggle("near", Math.abs(k - n) === 1); });
+        const p = ps[n]; if (p) ln.style.transform = `translateY(${box.clientHeight * 0.36 - p.offsetTop - p.offsetHeight / 2}px)`;
       }
     }
-    function next(d = 1) { load(shuffle && d > 0 ? Math.floor(Math.random() * songs.length) : i + d); }
-    q(".pp", root).addEventListener("click", () => setPlaying(!playing));
-    q(".next", root).addEventListener("click", () => next(1));
-    q(".prev", root).addEventListener("click", () => (pos > 3 ? (pos = 0, lastLine = -1, paint()) : next(-1)));
-    q(".sh", root).addEventListener("click", e => { shuffle = !shuffle; e.currentTarget.classList.toggle("on", shuffle); });
-    q(".rp", root).addEventListener("click", e => { repeat = !repeat; e.currentTarget.classList.toggle("on", repeat); });
-    q(".ly", root).addEventListener("click", e => { app.classList.toggle("lyr"); app.classList.remove("queue"); e.currentTarget.classList.toggle("on", app.classList.contains("lyr")); q(".qu", root).classList.remove("on"); lastLine = -1; paint(); });
-    q(".qu", root).addEventListener("click", e => { app.classList.toggle("queue"); e.currentTarget.classList.toggle("on", app.classList.contains("queue")); });
-    q(".list", root).addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) { load(+b.dataset.k); setPlaying(true); app.classList.remove("queue"); q(".qu", root).classList.remove("on"); } });
-    q(".e8-grid", root).addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) { load(+b.dataset.k); setPlaying(true); } });
-    lyr.addEventListener("click", e => { const p = e.target.closest("[data-n]"); if (p) { pos = +p.dataset.n * LINE + 0.1; lastLine = -1; paint(); } });
-    const seek = q(".e8-seek", root);
-    const seekTo = e => { const r = q(".bar", seek).getBoundingClientRect(); pos = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * songs[i].d; lastLine = -1; paint(); };
-    seek.addEventListener("pointerdown", e => { seekTo(e); seek.setPointerCapture(e.pointerId); seek.onpointermove = seekTo; });
-    seek.addEventListener("pointerup", () => (seek.onpointermove = null));
-    phone.addEventListener("keydown", e => {
-      if (e.key === " ") setPlaying(!playing); else if (e.key === "ArrowRight") next(1); else if (e.key === "ArrowLeft") next(-1);
-      else if (e.key === "l") q(".ly", root).click(); else return; e.preventDefault();
+
+    /* ---- library ---- */
+    function renderGrid() {
+      const playingAlbum = cur().A.ai;
+      q(".grid", lib).innerHTML = albums.map(A => `<button class="cell${A.ai === playingAlbum ? " playing" : ""}${sel.has(A.ai) ? " sel" : ""}" data-a="${A.ai}" aria-label="${esc(A.al)}, ${esc(A.a)}"><span class="art" style="background:${artCss(A)}"></span>${A.ai === playingAlbum && !sel.has(A.ai) ? `<span class="badge">${eq}</span>` : ""}<span class="tick">${I.check}</span></button>`).join("");
+      const sh = q(".selsh", lib); sh.classList.toggle("on", sel.size > 0); q("small", sh).textContent = sel.size || "";
+    }
+    const row = (id, k, { remove = false } = {}) => {
+      const s = S[id], on = k === qi;
+      return `<div class="e8-row${on ? " on" : ""}" data-k="${k}" role="button" tabindex="-1"><span class="thw">${thumb(s.A)}${on ? eq : ""}</span><span class="tx"><b>${esc(s.t)}</b><small>${esc(s.a)}</small></span>${remove ? `<button class="rm" data-rm="${k}" aria-label="Remove from queue">${I.x}</button>` : `<small class="d">${mmss(s.d)}</small>`}</div>`;
+    };
+    function renderQueue() {
+      qa(".qlabel", root).forEach(l => (l.textContent = label));
+      q(".qv .rows", lib).innerHTML = queue.map((id, k) => row(id, k, { remove: true })).join("");
+      q(".qsheet .rows", ply).innerHTML = queue.map((id, k) => row(id, k)).join("");
+      q(".qu span", ply).textContent = `Queue · ${qi + 1}/${queue.length}`;
+    }
+    function renderPlaylists() {
+      q(".pl", lib).innerHTML = playlists.map((p, k) => {
+        const covers = [...new Set(p.ids.map(id => S[id].A))].slice(0, 4);
+        while (covers.length < 4) covers.push(covers[covers.length % Math.max(1, covers.length)]);
+        const mins = Math.round(p.ids.reduce((t, id) => t + S[id].d, 0) / 60);
+        return `<div class="e8-row plr" data-p="${k}" role="button" tabindex="-1"><span class="mosaic">${covers.map(A => thumb(A, "m")).join("")}</span><span class="tx"><b>${esc(p.n)}</b><small>${p.ids.length} songs · ${mins} min</small></span>${I.chev}</div>`;
+      }).join("") + `<div class="e8-row new" role="button" tabindex="-1"><span class="plus">${I.plus}</span><span class="tx"><b>New playlist</b><small>Pick songs from any album</small></span></div>`;
+    }
+    function setTab(t) {
+      tab = t;
+      q(".e8-tabs", lib).style.setProperty("--t", t); q(".track", lib).style.setProperty("--t", t);
+      qa(".e8-tabs button", lib).forEach(b => b.classList.toggle("on", +b.dataset.t === t));
+    }
+    function renderAlbum(ai) {
+      const A = albums[ai], mins = Math.round(A.ids.reduce((t, id) => t + S[id].d, 0) / 60), id = queue[qi];
+      q(".albsheet .in", lib).innerHTML = `
+        <div class="ah">${thumb(A, "cv")}<span><b>${esc(A.al)}</b><span class="by">${esc(A.a)}${I.chev}</span><small>${A.ids.length} songs · ${mins} min</small></span></div>
+        <div class="acts"><button class="solid a-play">${icon.play}Play</button><button class="glass a-mix">${icon.shuffle}Shuffle</button></div>
+        <div class="tl">${A.ids.map((x, k) => `<div class="tr${x === id ? " on" : ""}" data-k="${k}" role="button" tabindex="-1"><span class="n">${x === id ? eq : k + 1}</span><b>${esc(S[x].t)}${S[x].a !== A.a ? `<small>${esc(S[x].a)}</small>` : ""}</b><small class="d">${mmss(S[x].d)}</small></div>`).join("")}</div>`;
+    }
+    function openSheet(scr, which) { scr.classList.add("sheet-open"); q(which, scr).classList.add("open"); }
+    function closeSheets(scr) { scr.classList.remove("sheet-open"); qa(".e8-sheet", scr).forEach(s => s.classList.remove("open")); if (scr === libScr) sheetAlbum = -1; }
+    function openAlbum(ai) { sheetAlbum = ai; renderAlbum(ai); openSheet(libScr, ".albsheet"); }
+    let toastT = 0;
+    function toast(msg) { const t = q(".e8-toast", lib); t.textContent = msg; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2600); }
+    function ping() { ply.classList.remove("ping"); void ply.offsetWidth; ply.classList.add("ping"); }
+
+    // search: songs, artists, albums and lines of lyrics, ignoring case and accents
+    const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+    function search(raw) {
+      const box = q(".results", lib), v = norm(raw.trim());
+      if (!v) { box.innerHTML = `<p class="hint">Search songs, artists, albums,<br>or a line you remember from a song.</p>`; return; }
+      const hit = s => norm(s).includes(v);
+      const artists = albums.filter(A => hit(A.a));
+      const als = albums.filter(A => hit(A.al));
+      const songs = S.filter(s => hit(s.t) || (s.a !== s.A.a && hit(s.a)));
+      const inLyr = S.filter(s => s.ly && s.ly.some(hit)).map(s => [s, s.ly.findIndex(hit)]);
+      const mark = (t) => { const k = norm(t).indexOf(v); return k < 0 ? esc(t) : `${esc(t.slice(0, k))}<mark>${esc(t.slice(k, k + v.length))}</mark>${esc(t.slice(k + v.length))}`; };
+      let h = "";
+      if (artists.length) h += `<h6>Artists</h6>` + artists.map(A => `<div class="e8-row" data-artist="${A.ai}" role="button" tabindex="-1"><span class="avatar">${I.person}</span><span class="tx"><b>${mark(A.a)}</b><small>1 album</small></span>${I.chev}</div>`).join("");
+      if (als.length) h += `<h6>Albums</h6>` + als.map(A => `<div class="e8-row" data-artist="${A.ai}" role="button" tabindex="-1"><span class="thw">${thumb(A)}</span><span class="tx"><b>${mark(A.al)}</b><small>${esc(A.a)}</small></span>${I.chev}</div>`).join("");
+      if (songs.length) h += `<h6>Songs</h6>` + songs.map(s => `<div class="e8-row" data-song="${s.id}" role="button" tabindex="-1"><span class="thw">${thumb(s.A)}</span><span class="tx"><b>${mark(s.t)}</b><small>${esc(s.a)}</small></span></div>`).join("");
+      if (inLyr.length) h += `<h6>In lyrics</h6>` + inLyr.map(([s, n]) => `<div class="e8-row" data-song="${s.id}" data-line="${n}" role="button" tabindex="-1"><span class="thw">${thumb(s.A)}</span><span class="tx"><b>“${mark(s.ly[n])}”</b><small>${esc(s.t)} · ${esc(s.a)}</small></span></div>`).join("");
+      box.innerHTML = h || `<p class="hint">No results for “${esc(raw.trim())}”.</p>`;
+    }
+    function setSearching(on) {
+      libScr.classList.toggle("searching", on); q(".b-search", lib).classList.toggle("on", on);
+      const inp = q(".e8-search input", lib);
+      if (on) { search(inp.value); inp.focus({ preventScroll: true }); } else { inp.value = ""; inp.blur(); }
+    }
+
+    /* ---- library events ---- */
+    renderPlaylists();
+    qa(".e8-tabs button", lib).forEach(b => b.addEventListener("click", () => setTab(+b.dataset.t)));
+    const grid = q(".grid", lib);
+    let press = 0, longFired = false;
+    grid.addEventListener("pointerdown", e => {
+      const c = e.target.closest(".cell"); if (!c) return; longFired = false;
+      press = setTimeout(() => { longFired = true; const a = +c.dataset.a; sel.has(a) ? sel.delete(a) : sel.add(a); renderGrid(); if (sel.size === 1) toast("Selected. Long-press more albums, then shuffle them together."); }, 450);
     });
+    ["pointerup", "pointerleave", "pointercancel"].forEach(ev => grid.addEventListener(ev, () => clearTimeout(press)));
+    grid.addEventListener("contextmenu", e => e.preventDefault());
+    grid.addEventListener("click", e => {
+      const c = e.target.closest(".cell"); if (!c || longFired) return;
+      const a = +c.dataset.a;
+      if (sel.size) { sel.has(a) ? sel.delete(a) : sel.add(a); renderGrid(); } else openAlbum(a);
+    });
+    q(".selsh", lib).addEventListener("click", () => {
+      const ids = [...sel].flatMap(a => albums[a].ids), n = sel.size; sel.clear();
+      play(ids, Math.floor(Math.random() * ids.length), `Shuffle · ${n} album${n > 1 ? "s" : ""}`, { mix: true }); ping();
+    });
+    q(".b-all", lib).addEventListener("click", () => { play(S.map(s => s.id), Math.floor(Math.random() * S.length), "All songs", { mix: true }); ping(); });
+    q(".b-dl", lib).addEventListener("click", () => toast("Paste a YouTube link: it's saved as an MP3 with its tags and cover."));
+    q(".b-search", lib).addEventListener("click", () => setSearching(!libScr.classList.contains("searching")));
+    q(".b-close", lib).addEventListener("click", e => { e.preventDefault(); setSearching(false); });
+    q(".e8-search input", lib).addEventListener("input", e => search(e.target.value));
+    q(".e8-search input", lib).addEventListener("keydown", e => { if (e.key === "Escape") setSearching(false); e.stopPropagation(); });
+    q(".results", lib).addEventListener("click", e => {
+      const r = e.target.closest(".e8-row"); if (!r) return;
+      if (r.dataset.artist) return openAlbum(+r.dataset.artist);
+      const s = S[+r.dataset.song];
+      play(s.A.ids, s.A.ids.indexOf(s.id), s.A.al);
+      if (r.dataset.line) { pos = 4 + +r.dataset.line * 5 + 0.1 - offset; plyScr.classList.add("lyrics"); lastLine = -2; setTimeout(paint, 60); }
+      ping();
+    });
+    // menu: the real overflow menu's entries
+    const menu = q(".e8-menu", lib);
+    const menuItems = [
+      ["Music folder", () => toast("Pick a folder (or loose files); 8th remembers it.")],
+      ["Sync lyrics", () => toast(`Lyrics synced: ${S.filter(s => s.ly).length} of ${S.length} songs, cached offline.`)],
+      ["Sort albums", () => { setTab(1); grid.classList.add("jiggle"); toast("Drag to reorder. The order is saved."); setTimeout(() => grid.classList.remove("jiggle"), 2600); }],
+      ["Grid columns", () => { cols = (cols + 1) % 3; grid.style.setProperty("--cols", [3, 4, 5][cols]); setTab(1); toast(["Columns: fit the screen", "Columns: 4", "Columns: 5"][cols]); }],
+      ["Use from a computer", () => toast("Serves a web player over WiFi, paired with a PIN.")],
+      ["About", () => toast("8th v1.0.2 · MIT · 100% Kotlin")],
+    ];
+    menu.innerHTML = menuItems.map(([n], k) => `<button data-m="${k}">${n}</button>`).join("");
+    q(".b-menu", lib).addEventListener("click", e => { e.stopPropagation(); menu.classList.toggle("open"); });
+    menu.addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (!b) return; menu.classList.remove("open"); menuItems[+b.dataset.m][1](); });
+    libScr.addEventListener("click", e => { if (!e.target.closest(".e8-menu, .b-menu")) menu.classList.remove("open"); });
+    q(".pl", lib).addEventListener("click", e => {
+      const r = e.target.closest(".e8-row"); if (!r) return;
+      if (r.classList.contains("new")) return toast("Playlists are saved on the phone, no account needed.");
+      const p = playlists[+r.dataset.p]; play(p.ids, 0, p.n); ping();
+    });
+    q(".qv .rows", lib).addEventListener("click", e => {
+      const rm = e.target.closest("[data-rm]");
+      if (rm) {
+        const k = +rm.dataset.rm; if (queue.length < 2) return;
+        const id = queue[k]; queue.splice(k, 1); orig = orig.filter(x => x !== id);
+        if (k < qi) qi--; else if (k === qi) { qi = Math.min(qi, queue.length - 1); pos = 0; return render(); }
+        return renderQueue(), paintButtons();
+      }
+      const r = e.target.closest(".e8-row"); if (r) toQueue(+r.dataset.k);
+    });
+    qa(".qsh", root).forEach(b => b.addEventListener("click", () => setShuffle(!shuffle)));
+    q(".albsheet", lib).addEventListener("click", e => {
+      if (sheetAlbum < 0) return;
+      const A = albums[sheetAlbum];
+      if (e.target.closest(".a-play")) { play(A.ids, 0, A.al); closeSheets(libScr); ping(); }
+      else if (e.target.closest(".a-mix")) { play(A.ids, Math.floor(Math.random() * A.ids.length), A.al, { mix: true }); closeSheets(libScr); ping(); }
+      else if (e.target.closest(".by")) toast(`${A.a}: 1 album. Play or shuffle everything by them.`);
+      else { const t = e.target.closest(".tr"); if (t) { play(A.ids, +t.dataset.k, A.al); ping(); } }
+    });
+    q(".e8-scrim", lib).addEventListener("click", () => closeSheets(libScr));
+    q(".albsheet .grab", lib).addEventListener("click", () => closeSheets(libScr));
+    q(".mi", lib).addEventListener("click", ping);
+    q(".m-pp", lib).addEventListener("click", () => setPlaying(!playing));
+    q(".m-next", lib).addEventListener("click", () => skip(1));
+    q(".m-prev", lib).addEventListener("click", () => skip(-1));
+    lib.addEventListener("keydown", e => { if (e.key === "Escape") { closeSheets(libScr); menu.classList.remove("open"); setSearching(false); } });
+
+    /* ---- player events ---- */
+    qa(".pp", ply).forEach(b => b.addEventListener("click", () => setPlaying(!playing)));
+    qa(".next", ply).forEach(b => b.addEventListener("click", () => skip(1)));
+    qa(".prev", ply).forEach(b => b.addEventListener("click", () => skip(-1)));
+    q(".sh", ply).addEventListener("click", () => setShuffle(!shuffle));
+    q(".rp", ply).addEventListener("click", () => { loop = (loop + 1) % 3; paintButtons(); });
+    const openLyrics = on => { plyScr.classList.toggle("lyrics", on); lastLine = -2; setTimeout(paint, 30); };
+    q(".ly", ply).addEventListener("click", () => openLyrics(true));
+    q(".back", ply).addEventListener("click", () => openLyrics(false));
+    q(".qu", ply).addEventListener("click", () => openSheet(plyScr, ".qsheet"));
+    q(".from", ply).addEventListener("click", () => { openAlbum(cur().A.ai); });
+    q(".v-player .g38", ply).addEventListener("click", () => { ply.classList.add("mini"); setTimeout(() => ply.classList.remove("mini"), 380); });
+    q(".e8-scrim", ply).addEventListener("click", () => closeSheets(plyScr));
+    q(".qsheet .grab", ply).addEventListener("click", () => closeSheets(plyScr));
+    q(".qsheet .rows", ply).addEventListener("click", e => { const r = e.target.closest(".e8-row"); if (r) toQueue(+r.dataset.k); });
+    q(".ln", ply).addEventListener("click", e => { const p = e.target.closest("[data-n]"); if (!p) return; const n = +p.dataset.n; pos = Math.max(0, (n ? 4 + (n - 1) * 5 : 0) + 0.1 - offset); lastLine = -2; paint(); });
+    const nudge = d => { offset = Math.round((offset + d) * 10) / 10; lastLine = -2; paintButtons(); paint(); };
+    q(".s-minus", ply).addEventListener("click", () => nudge(-0.1));
+    q(".s-plus", ply).addEventListener("click", () => nudge(0.1));
+    q(".s-reset", ply).addEventListener("click", () => nudge(-offset));
+    // seek bars: thin track that fattens while you hold it (AquaSlider)
+    qa(".e8-seek", ply).forEach(k => {
+      const trk = q(".trk", k);
+      const at = e => { const r = trk.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); };
+      trk.addEventListener("pointerdown", e => { e.stopPropagation(); trk.setPointerCapture(e.pointerId); scrub = { f: at(e) }; k.classList.add("scrub"); paint(); });
+      trk.addEventListener("pointermove", e => { if (scrub) { scrub.f = at(e); paint(); } });
+      const end = () => { if (!scrub) return; pos = scrub.f * cur().d; scrub = null; k.classList.remove("scrub"); lastLine = -2; paint(); };
+      trk.addEventListener("pointerup", end); trk.addEventListener("pointercancel", end);
+    });
+    // cover carousel: swipe sideways to skip, up for the queue, tap the title for the album
+    const car = q(".car", ply);
+    let drag = null;
+    car.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY, dx: 0, dy: 0, t: performance.now(), axis: 0, target: e.target }; car.setPointerCapture(e.pointerId); car.style.transition = "none"; });
+    car.addEventListener("pointermove", e => {
+      if (!drag) return;
+      drag.dx = e.clientX - drag.x; drag.dy = e.clientY - drag.y;
+      if (!drag.axis && Math.hypot(drag.dx, drag.dy) > 6) drag.axis = Math.abs(drag.dx) > Math.abs(drag.dy) ? 1 : 2;
+      if (drag.axis === 1) { car.style.transform = `translateX(${drag.dx}px)`; car.style.opacity = 1 - Math.min(0.5, Math.abs(drag.dx) / car.offsetWidth); }
+      if (drag.axis === 2 && drag.dy < 0) car.style.transform = `translateY(${drag.dy * 0.25}px)`;
+    });
+    const settle = () => { car.style.transition = ""; car.style.transform = ""; car.style.opacity = ""; };
+    function release() {
+      if (!drag) return;
+      const { dx, dy, axis, t, target } = drag, w = car.offsetWidth, v = dx / Math.max(1, performance.now() - t);
+      drag = null;
+      if (axis === 1 && (Math.abs(dx) > w * 0.25 || Math.abs(v) > 0.5)) {
+        const dir = dx < 0 ? 1 : -1;
+        if (dir < 0 && qi === 0 && loop !== 1) return settle();
+        car.style.transition = "transform .2s ease-in, opacity .2s"; car.style.transform = `translateX(${-dir * w * 1.15}px)`; car.style.opacity = 0;
+        setTimeout(() => {
+          if (dir > 0) skip(1); else { pos = 0; skip(-2); }
+          car.style.transition = "none"; car.style.transform = `translateX(${dir * w * 1.15}px)`; void car.offsetWidth; settle();
+        }, 200);
+        return;
+      }
+      settle();
+      if (axis === 2 && dy < -40) openSheet(plyScr, ".qsheet");
+      if (!axis && target.closest(".tt, .ar")) openAlbum(cur().A.ai);
+      if (!axis && target.closest(".cov")) setPlaying(!playing);
+    }
+    car.addEventListener("pointerup", release); car.addEventListener("pointercancel", release);
+    ply.addEventListener("keydown", e => {
+      if (e.target.closest("input")) return;
+      if (e.key === " ") setPlaying(!playing); else if (e.key === "ArrowRight") skip(1); else if (e.key === "ArrowLeft") skip(-1);
+      else if (e.key === "l") openLyrics(!plyScr.classList.contains("lyrics"));
+      else if (e.key === "q") plyScr.classList.contains("sheet-open") ? closeSheets(plyScr) : openSheet(plyScr, ".qsheet");
+      else if (e.key === "Escape") { closeSheets(plyScr); openLyrics(false); } else return;
+      e.preventDefault();
+    });
+
     setInterval(() => {
-      if (!playing || !visible) return;
+      if (!playing || !visible || scrub) return;
       pos += 0.25;
-      if (pos >= songs[i].d) { if (repeat) { pos = 0; lastLine = -1; } else return next(1); }
+      if (pos >= cur().d) return skip(1, true);
       paint();
     }, 250);
-    setInterval(() => { q(".clock", root).textContent = hhmm(); }, 15000);
+    setInterval(() => qa(".clock", root).forEach(c => (c.textContent = hhmm())), 15000);
     let started = false;
     onVisible(root, () => { visible = true; if (!started && !reduce) { started = true; setPlaying(true); } }, () => (visible = false));
-    load(0, false);
+    play(albums[3].ids, 0, albums[3].al, { start: false });
   }
 
   /* ==================================================================== wts-createstickers */
