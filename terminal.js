@@ -21,6 +21,7 @@
     talkable: { tag: "Talk. It types.", what: "Free, private, local voice dictation for macOS, Windows and Linux.", stack: "Swift · Rust · Tauri · whisper.cpp", url: "https://github.com/xlydevs/talkable", ver: "0.4.3" },
     "8th": { tag: "Your music, just as it is on your phone.", what: "Local music player for Android with synced lyrics and dynamic colour.", stack: "Kotlin · Jetpack Compose · Media3", url: "https://github.com/xlydevs/8th", ver: "1.0.2", demo: "eighth" },
     "wts-createstickers": { tag: "Paste a link, get a sticker.", what: "WhatsApp bot that turns photos, videos and X / TikTok / Instagram links into stickers, with sound.", stack: "TypeScript · Node.js · ffmpeg", url: "https://github.com/xlydevs/wts-createstickers", ver: "0.1.0", demo: "stickers" },
+    flashpad: { tag: "Open a text file and get straight to editing.", what: "Local text and Markdown editor that uses the system web view.", stack: "Rust · Tauri · JavaScript", url: "https://github.com/xlydevs/flashpad" },
   };
   const names = Object.keys(projects);
 
@@ -122,7 +123,7 @@
       `${hl("clear")}             clear the screen`,
       dim("Tab completes, ↑ ↓ walk the history. There are a few hidden commands too."),
     ]),
-    whoami: () => print([`${hl("Carlos")}, aka xlydevs.`, "Developer. I build local-first tools: no accounts, no telemetry, no cloud in the middle.", "Five open-source projects in six languages. Looking for my first role."]),
+    whoami: () => print([`${hl("Carlos")}, aka xlydevs.`, "Developer. I build local-first tools: no accounts, no telemetry, no cloud in the middle.", "Six open-source projects in six languages. Looking for my first role."]),
     whois: a => commands.whoami(a),
     neofetch: () => {
       const logo = ["      ◆      ", "    ◆   ◆    ", "  ◆   ◆   ◆  ", "    ◆   ◆    ", "      ◆      "];
@@ -188,7 +189,7 @@
       window.open(p.url, "_blank", "noopener");
       print(dim(`opening ${link(p.url)} …`));
     },
-    stack: () => print(["Python   Textual TUIs            openlive, toktop", "Rust     Tauri                   talkable", "Swift    macOS native            talkable", "Kotlin   Compose, Media3         8th", "TS       Node.js, Baileys        wts-createstickers", "Lua      mpv player UI           openlive"].map(esc)),
+    stack: () => print(["Python   Textual TUIs            openlive, toktop", "Rust     Tauri                   talkable, flashpad", "Swift    macOS native            talkable", "Kotlin   Compose, Media3         8th", "TS       Node.js, Baileys        wts-createstickers", "Lua      mpv player UI           openlive"].map(esc)),
     contact: () => print([`email   ${link("mailto:xlydevs@gmail.com", "xlydevs@gmail.com")}`, `github  ${link("https://github.com/xlydevs")}`]),
     sudo: async a => {
       if (/^hire\b/.test(a || "")) {

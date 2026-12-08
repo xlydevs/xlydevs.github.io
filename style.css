@@ -161,6 +161,9 @@ footer { color: var(--muted); font-size: .9rem; margin-top: var(--s6); border-to
 .project.talkable { --hue: var(--mint); }
 .project.eighth { --hue: var(--lilac); }
 .project.stickers { --hue: var(--sky); }
+.project.flashpad { --hue: var(--amber); }
+.flashpad .viz { height: auto; aspect-ratio: 4 / 3; }
+.flashpad-demo { display: block; width: 100%; height: 100%; object-fit: contain; }
 .info .num { font: 800 clamp(4rem, 9vw, 7rem)/.8 var(--font); font-stretch: 75%; color: transparent; -webkit-text-stroke: 1px var(--border-2); display: block; margin-bottom: var(--s2); transition: -webkit-text-stroke-color .4s; }
 .project:hover .num { -webkit-text-stroke-color: var(--hue); }
 .info h3 { font-size: clamp(2rem, 4.2vw, 3.2rem); font-stretch: 80%; font-weight: 800; margin: 0 0 var(--s1); letter-spacing: -.03em; }
