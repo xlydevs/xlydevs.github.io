@@ -45,7 +45,7 @@ else document.body.classList.add('no3d');
 function start() {
   const BG = 0x06281d;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.12;
+  renderer.toneMappingExposure = 1.08;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   const scene = new THREE.Scene();
@@ -53,19 +53,22 @@ function start() {
   scene.fog = new THREE.Fog(BG, 42, 100);
   const pm = new THREE.PMREMGenerator(renderer);
   scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.55;
+  scene.environmentIntensity = 0.36;
   const cam = new THREE.PerspectiveCamera(30, 1, 1, 900);
-  const sun = new THREE.DirectionalLight(0xfff1d8, 2.7);
+  const sun = new THREE.DirectionalLight(0xffe6bf, 3);
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -24, right: 24, top: 24, bottom: -24, near: 1, far: 90 });
   sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03; sun.shadow.radius = 3;
-  scene.add(sun, sun.target);
+  // Cool light from behind draws the edges; the screen in front lights its part of the board.
+  const rim = new THREE.DirectionalLight(0x9fe0d0, 0.4);
+  const spill = new THREE.PointLight(0xffffff, 0, 22, 1.6);
+  scene.add(sun, sun.target, rim, rim.target, spill);
 
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const std = (color, roughness = 0.6, metalness = 0, more = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness, ...more });
   const M = {
-    mask: std(0x0a5a3d, 0.42), trace: std(0x178058, 0.36), gold: std(0xf0b94f, 0.28, 1), tin: std(0xd5dadc, 0.3, 1),
-    epoxy: std(0x15191a, 0.62), black: std(0x0b0d0d, 0.4), silk: std(0xf4f7f2, 0.8), steel: std(0xaeb6ba, 0.25, 1), core: std(0xb9a25c, 0.8),
+    mask: std(0x07482f, 0.46), trace: std(0x12704b, 0.38), gold: std(0xf0b94f, 0.28, 1), tin: std(0xd5dadc, 0.3, 1),
+    epoxy: std(0x0c0f10, 0.55), black: std(0x0b0d0d, 0.4), silk: std(0xf4f7f2, 0.8), steel: std(0xaeb6ba, 0.25, 1), core: std(0xb9a25c, 0.8),
   };
   const add = (geo, mat, x = 0, y = 0, z = 0, parent = scene, cast = true) => {
     const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = cast; m.receiveShadow = true; parent.add(m); return m;
@@ -133,6 +136,19 @@ function start() {
   };
   add(mergeGeometries([-1.1, -0.55, 0, 0.55, 1.1].map((o) => ribbon(bus, 0.26, o, 0.03))), liveMat, 0, 0, 0, scene, false);
 
+  {
+    const g = ribbon(bus, 7.5, 0, 0.05), side = []; for (let i = 0; i < bus.length; i++) side.push(-1, 1);
+    g.setAttribute('aSide', new THREE.Float32BufferAttribute(side, 1));
+    add(g, new THREE.ShaderMaterial({ uniforms: sig, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      vertexShader: 'attribute float aLen, aSide; varying float vLen, vSide; void main(){ vLen = aLen; vSide = aSide; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: `varying float vLen, vSide; uniform float uHead, uTime; void main(){
+        float lit = 1.0 - smoothstep(uHead - 1.5, uHead + 1.0, vLen), e = pow(max(0.0, 1.0 - abs(vSide)), 2.2);
+        float dash = smoothstep(.6, 1.0, sin(vLen * .55 - uTime * 4.0) * .5 + .5), head = exp(-abs(uHead - vLen) * .4) * step(.1, uHead);
+        gl_FragColor = vec4(vec3(1.0, .5, .1) * e * (lit * (.2 + dash * .22) + head * .7), 1.0); }` }), 0, 0, 0, scene, false).receiveShadow = false;
+  }
+  // Ground stitching along the board's edge.
+  const stitch = []; for (let x = B.x0 + 6; x <= B.x1 - 6; x += 1.5) stitch.push([x, B.z0 + 0.9, 0.03], [x, B.z1 - 0.9, 0.03]); for (let z = B.z0 + 6; z <= B.z1 - 6; z += 1.5) stitch.push([B.x0 + 0.9, z, 0.03], [B.x1 - 0.9, z, 0.03]);
+
   // Keep decoration away from modules and bus.
   const vias = [], traces = [];
   const busDist = (x, z) => { let d = 1e9; for (let i = 1; i < bus.length; i++) { const a = bus[i - 1], b = bus[i], s = cum[i] - cum[i - 1], t = Math.max(0, Math.min(1, ((x - a[0]) * (b[0] - a[0]) + (z - a[1]) * (b[1] - a[1])) / (s * s))); d = Math.min(d, Math.hypot(a[0] + (b[0] - a[0]) * t - x, a[1] + (b[1] - a[1]) * t - z)); } return d; };
@@ -165,6 +181,8 @@ function start() {
     m.castShadow = cast; m.receiveShadow = true; m.frustumCulled = false; scene.add(m); return m;
   };
 
+  inst(new THREE.RingGeometry(0.12, 0.3, 18).rotateX(-Math.PI / 2), M.gold, stitch);
+
   /* Small parts */
   const R = [], C = [], T = [], E = [], X = [];
   for (let i = 0; i < 1500 && R.length + C.length + T.length + E.length < 230; i++) {
@@ -180,6 +198,9 @@ function start() {
   inst(at(box(1.5, 0.75, 0.95), 0, 0.4, 0), std(0xe0972c, 0.5), T, true); inst(at(box(0.2, 0.77, 0.97), -0.5, 0.4, 0), M.epoxy, T); inst(padsG(0.5, 0.7, 0.85), M.gold, T);
   inst(new THREE.CylinderGeometry(0.8, 0.8, 1.6, 28).translate(0, 1, 0), M.steel, E, true); inst(box(1.75, 0.24, 1.75).translate(0, 0.14, 0), M.black, E, true);
   inst(new THREE.CylinderGeometry(0.8, 0.8, 0.02, 28, 1, false, 0, 1.7).translate(0, 1.82, 0), M.black, E);
+
+  const frameG = mergeGeometries([at(box(2, 0.01, 0.06), 0, 0.03, -0.62), at(box(2, 0.01, 0.06), 0, 0.03, 0.62), at(box(0.06, 0.01, 1.24), -1, 0.03, 0), at(box(0.06, 0.01, 1.24), 1, 0.03, 0)]);
+  inst(frameG, std(0xb9d2c5, 0.8), [...R, ...C, ...T]);
 
   /* Printed text */
   function print(text, h, x, z, { color = '#f4f7f2', y = 0.045, weight = 650, align = 'center', parent = scene, op = 0.95 } = {}) {
@@ -222,6 +243,8 @@ function start() {
   /* Display modules */
   const power = {}, screens = {}, movers = [], hits = [];
   const tilt = 0.62;
+  const shineT = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), q = g.createLinearGradient(256, 0, 90, 230); q.addColorStop(0, '#fff'); q.addColorStop(0.42, '#666'); q.addColorStop(0.425, '#000'); g.fillStyle = q; g.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c); })();
+  const tint = { talkable: 0xeaf2ff, openlive: 0x7a8cff, toktop: 0x6fa0ff, '8th': 0xffa24a, stickers: 0x8fb0ff, flashpad: 0xfffaf0 };
   function display(id, w, h, map, name) {
     const [x, z] = P[id], g = new THREE.Group(); g.position.set(x, 0.7, z + 1.3); g.rotation.x = -tilt; scene.add(g);
     const cy = h / 2 + 0.6;
@@ -230,6 +253,7 @@ function start() {
     for (const sx of [-1, 1]) for (const sy of [-1, 1]) { const c = add(new THREE.CylinderGeometry(0.27, 0.27, 0.16, 20).rotateX(Math.PI / 2), M.gold, sx * (w / 2 + 0.55), cy + sy * (h / 2 + 0.6), 0, g); c.castShadow = false; }
     const mat = new THREE.MeshBasicMaterial({ map, toneMapped: false, color: 0x000000 });
     const s = add(new THREE.PlaneGeometry(w, h), mat, 0, cy, 0.325, g, false); s.receiveShadow = false; s.userData.id = id; hits.push(s);
+    const shine = add(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: shineT, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.09 }), 0, cy, 0.335, g, false); shine.receiveShadow = false;
     // Two brass posts hold the tilted panel; a header joins it to the bus.
     const top = new THREE.Vector3(0, cy + h * 0.28, -0.4).applyAxisAngle(new THREE.Vector3(1, 0, 0), -tilt);
     for (const sx of [-1, 1]) add(new THREE.CylinderGeometry(0.22, 0.22, top.y + 0.7, 16), M.gold, x + sx * w * 0.36, (top.y + 0.7) / 2, z + 1.3 + top.z);
@@ -248,6 +272,8 @@ function start() {
     Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'none' }); v.setAttribute('playsinline', '');
     v.addEventListener('playing', () => { if (!d.film) { d.film = tex(new THREE.VideoTexture(v)); } d.mat.map = d.film; d.mat.needsUpdate = true; }, { once: true });
     v.src = media(id, 'mp4'); screens[id] = v;
+    // Start where the demo is already showing something.
+    v.addEventListener('loadedmetadata', () => { v.currentTime = { stickers: 9, '8th': 7, toktop: 5 }[id] || 0; }, { once: true });
   }
 
   /* U2 Talkable: button, microphone, level meter and a simulated dictation */
@@ -402,7 +428,8 @@ function start() {
     const d = Math.max(s.h / (tan * fy), s.w / (tan * cam.aspect * fx)) * (end ? 1.02 : 1.08);
     outAt.set(...s.at); outDir.set(...s.dir).normalize().multiplyScalar(d);
   }
-  let pos = 0, px = 0, py = 0, mx = 0, my = 0, clock = performance.now(), slow = 0, bootT = 0, cur = '';
+  let pos = 0, px = 0, py = 0, mx = 0, my = 0, clock = performance.now(), slow = 0, bootT = 0, cur = '', born = 0;
+  const panels = secs.map((x) => x.querySelector('.panel')), rail = [...document.querySelectorAll('[data-rail]')];
   addEventListener('pointermove', (e) => { mx = (e.clientX / innerWidth) * 2 - 1; my = (e.clientY / innerHeight) * 2 - 1; }, { passive: true });
   addEventListener('resize', size); new ResizeObserver(() => { measure(); }).observe(document.body);
   size(); pos = where();
@@ -420,6 +447,7 @@ function start() {
     for (const id in screens) { if (id === k && !calm) screens[id].play().catch(() => {}); else screens[id].pause(); }
     const next = screens[ids[ids.indexOf(k) + 1]]; if (next && !calm) next.preload = 'auto';
     bootT = 0;
+    rail.forEach((x) => { const on = x.dataset.rail === k; x.classList.toggle('now', on); if (on) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
   }
 
   function frame(now) {
@@ -434,15 +462,18 @@ function start() {
     pose(a, v1, dir); const d1 = dir.clone(); pose(b, v2, dir);
     look.copy(v1).lerp(v2, f); dir.lerpVectors(d1, dir, f);
     const travel = Math.sin(Math.PI * f); if (b !== 'end') dir.multiplyScalar(1 + travel * 0.3);
+    born += dt; if (!calm && born < 2.6) { const k = 1 - Math.min(1, born / 2.6), e = k * k * k; dir.multiplyScalar(1 + e * 0.9); dir.applyAxisAngle(v2.set(0, 1, 0), e * 0.9); }
+    panels.forEach((x, n) => { const o = wide && !calm ? Math.max(0, Math.min(1, 1.75 - Math.abs(pos - n) * 3.4)) : 1; if (x.o !== o) { x.o = o; x.style.opacity = o; x.style.visibility = o || x.contains(document.activeElement) ? '' : 'hidden'; } });
     if (!calm) { px += (mx - px) * 0.05; py += (my - py) * 0.05; dir.applyAxisAngle(v2.set(0, 1, 0), -px * 0.07 + Math.sin(now / 4200) * 0.012); dir.y *= 1 - py * 0.05; }
     cam.position.copy(look).add(dir); cam.lookAt(look);
     const far = dir.length(); scene.fog.near = far * 1.25; scene.fog.far = far * 2.7 + 14;
     if (wide) cam.setViewOffset(W, H, -W * 0.225, 0, W, H); else cam.setViewOffset(W, H, 0, H * (0.5 - 0.28), W, H);
-    sun.position.copy(look).add(v2.set(-15, 30, 9)); sun.target.position.copy(look);
+    sun.position.copy(look).add(v2.set(-15, 30, 9)); sun.target.position.copy(look); rim.position.copy(look).add(v2.set(14, 12, -26)); rim.target.position.copy(look);
     const wideShot = far > 80 ? 52 : 24; if (sun.shadow.camera.right !== wideShot) { Object.assign(sun.shadow.camera, { left: -wideShot, right: wideShot, top: wideShot, bottom: -wideShot, far: wideShot * 3.4 }); sun.shadow.camera.updateProjectionMatrix(); }
     if (wideShot > 24) sun.position.copy(look).add(v2.set(-32, 64, 19));
 
     setCurrent(ids[Math.round(pos)]);
+    if (tint[cur]) { const [sx, sz] = P[cur]; spill.position.set(sx, 6.5, sz + 4.6); spill.color.setHex(tint[cur]); spill.intensity = 24 * Math.max(0, 1 - Math.abs(pos - ids.indexOf(cur)) * 2.4); } else spill.intensity = 0;
     const T = calm ? 0 : now / 1000; sig.uTime.value = T;
     const L = stops[a].len + (stops[b].len - stops[a].len) * f; sig.uHead.value = L;
     bootT += dt;
