@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node src/build.mjs && esbuild src/board.js --bundle --minify --format=esm --target=es2022 --legal-comments=eof --outfile=assets/board.js"
+    "build": "node src/layout.mjs && node src/build.mjs && esbuild src/board.js --bundle --minify --format=esm --target=es2022 --legal-comments=eof --outfile=assets/board.js"
   },
   "devDependencies": { "esbuild": "0.28.2", "three": "0.186.0" }
 }
