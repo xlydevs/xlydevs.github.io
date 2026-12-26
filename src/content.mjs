@@ -121,7 +121,7 @@ export const sheet = {
   outs: ['openlive', 'toktop', 'Talkable', 'Flashpad', L('Quote generator', 'Presupuestos B2B'), '8th', 'wts-createstickers'],
   wires: [[0, 0], [0, 1], [1, 2], [2, 2], [2, 3], [3, 3], [3, 4], [3, 5], [4, 5], [5, 6]],
   paidH: L('Paid work', 'Trabajo remunerado'),
-  paidT: L('B2B quote generator, 2025', 'Generador de presupuestos B2B, 2025'),
+  paidT: L('B2B quote generator, 2025', 'generador de presupuestos B2B, 2025'),
   paid: L('A client needed quotes that looked as good as their catalogue. I built a product configurator in JavaScript that turns a selection of items into a tailored, multi-page PDF with product drawings, and delivered it ready for their CRM integration.',
     'Un cliente necesitaba presupuestos a la altura de su catálogo. Programé un configurador en JavaScript que convierte una selección de productos en un PDF a medida, de varias páginas y con dibujos del producto, y lo entregué listo para que lo integraran en su CRM.'),
   waysH: L('How I work', 'Cómo trabajo'),

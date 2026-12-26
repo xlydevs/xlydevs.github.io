@@ -34,7 +34,7 @@
     <a href="../" lang="en" hreflang="en">English</a>
   </nav>
 </header>
-<nav class="rail" aria-label="Proyectos"><a href="#talkable" data-rail="talkable"><span>Talkable</span></a><a href="#openlive" data-rail="openlive"><span>openlive</span></a><a href="#toktop" data-rail="toktop"><span>toktop</span></a><a href="#8th" data-rail="8th"><span>8th</span></a><a href="#stickers" data-rail="stickers"><span>wts-createstickers</span></a><a href="#flashpad" data-rail="flashpad"><span>Flashpad</span></a></nav>
+<nav class="rail" aria-label="Proyectos"><a href="#talkable" data-rail="talkable"><span>Talkable</span></a><a href="#openlive" data-rail="openlive"><span>openlive</span></a><a href="#toktop" data-rail="toktop"><span>toktop</span></a><a href="#8th" data-rail="8th"><span>8th</span></a><a href="#stickers" data-rail="stickers"><span>wts-createstickers</span></a><a href="#flashpad" data-rail="flashpad"><span>Flashpad</span></a><a href="#profile" data-rail="profile"><span>Perfil</span></a><a href="#contact" data-rail="end"><span>Contacto</span></a></nav>
 <main>
   <section class="stop hero" id="top" data-stop="hero">
     <div class="panel">
@@ -163,24 +163,30 @@
     </article>
   </section>
 
-  <section class="sheet" id="profile">
-    <div class="wrap">
-      <header>
-        <div><h2>Carlos García Santacruz</h2><p>Ingeniero de software junior</p></div>
-        <a class="btn ink" href="../assets/Carlos_Garcia_Santacruz_CV.pdf">Descargar CV</a>
-      </header>
-      <p class="about">Me gusta el trabajo completo: dar con una molestia real, diseñar el producto, escribirlo en el lenguaje que pida la plataforma y publicarlo con instaladores, documentación y compilación automática. Busco un equipo donde hacer eso a mayor escala, a ser posible en IA aplicada o herramientas para desarrolladores.</p>
-      <h3>Qué uso y dónde lo he publicado</h3>
+  <section class="stop" id="profile" data-stop="profile">
+    <div class="panel">
+      <h2>Ingeniero de software junior</h2>
+      <p>Me gusta el trabajo completo: dar con una molestia real, diseñar el producto, escribirlo en el lenguaje que pida la plataforma y publicarlo con instaladores, documentación y compilación automática. Busco un equipo donde hacer eso a mayor escala, a ser posible en IA aplicada o herramientas para desarrolladores.</p>
+      <div><h3>Trabajo remunerado: generador de presupuestos B2B, 2025</h3><p class="soft">Un cliente necesitaba presupuestos a la altura de su catálogo. Programé un configurador en JavaScript que convierte una selección de productos en un PDF a medida, de varias páginas y con dibujos del producto, y lo entregué listo para que lo integraran en su CRM.</p></div>
+      <div class="acts"><a class="btn main" href="../assets/Carlos_Garcia_Santacruz_CV.pdf">Descargar CV</a><a class="btn" href="https://github.com/xlydevs">GitHub</a></div>
+    </div>
+  </section>
+
+  <section class="stop" id="skills" data-stop="skills">
+    <div class="panel">
+      <h2>Qué uso y dónde lo he publicado</h2>
       <div class="pinout" id="pinout">
         <ul class="in"><li data-a="0"><span>Python</span></li><li data-a="1"><span>Swift</span></li><li data-a="2"><span>Rust</span></li><li data-a="3"><span>JavaScript</span></li><li data-a="4"><span>Kotlin</span></li><li data-a="5"><span>TypeScript</span></li></ul>
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path data-a="0" data-b="0" d="M0 8.33H18L82 7.14H100"/><path data-a="0" data-b="1" d="M0 8.33H18L82 21.43H100"/><path data-a="1" data-b="2" d="M0 25.00H18L82 35.71H100"/><path data-a="2" data-b="2" d="M0 41.67H18L82 35.71H100"/><path data-a="2" data-b="3" d="M0 41.67H18L82 50.00H100"/><path data-a="3" data-b="3" d="M0 58.33H18L82 50.00H100"/><path data-a="3" data-b="4" d="M0 58.33H18L82 64.29H100"/><path data-a="3" data-b="5" d="M0 58.33H18L82 78.57H100"/><path data-a="4" data-b="5" d="M0 75.00H18L82 78.57H100"/><path data-a="5" data-b="6" d="M0 91.67H18L82 92.86H100"/></svg>
         <ul class="out"><li data-b="0"><span>openlive</span></li><li data-b="1"><span>toktop</span></li><li data-b="2"><span>Talkable</span></li><li data-b="3"><span>Flashpad</span></li><li data-b="4"><span>Presupuestos B2B</span></li><li data-b="5"><span>8th</span></li><li data-b="6"><span>wts-createstickers</span></li></ul>
       </div>
-      <div class="cols">
-        <section><h3>Trabajo remunerado</h3><h4>Generador de presupuestos B2B, 2025</h4><p>Un cliente necesitaba presupuestos a la altura de su catálogo. Programé un configurador en JavaScript que convierte una selección de productos en un PDF a medida, de varias páginas y con dibujos del producto, y lo entregué listo para que lo integraran en su CRM.</p></section>
-        <section><h3>Cómo trabajo</h3><ul><li>Todos los repositorios tienen integración continua, comprobaciones automáticas y documentación en inglés y español.</li><li>Primero en local: ningún producto de esta página tiene telemetría ni cuentas propias.</li><li>Los README dicen lo que todavía no funciona y por qué.</li></ul></section>
-      </div>
-      <h3>Condiciones de funcionamiento</h3>
+      <ul class="why"><li>Todos los repositorios tienen integración continua, comprobaciones automáticas y documentación en inglés y español.</li><li>Primero en local: ningún producto de esta página tiene telemetría ni cuentas propias.</li><li>Los README dicen lo que todavía no funciona y por qué.</li></ul>
+    </div>
+  </section>
+
+  <section class="stop" id="terms" data-stop="terms">
+    <div class="panel">
+      <h2>Condiciones de funcionamiento</h2>
       <table><tbody><tr><th scope="row">Puesto</th><td>Ingeniero de software junior, jornada completa</td></tr><tr><th scope="row">Ubicación</th><td>En remoto desde España</td></tr><tr><th scope="row">Intereses</th><td>IA aplicada, herramientas para desarrolladores, software de producto</td></tr><tr><th scope="row">Formación</th><td>Grado en Ingeniería Electrónica y Automática, Universidad de Zaragoza (EINA), fin previsto en 2028</td></tr><tr><th scope="row">Idiomas</th><td>Español (nativo), inglés (fluido)</td></tr></tbody></table>
     </div>
   </section>

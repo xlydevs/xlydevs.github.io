@@ -78,7 +78,7 @@ function page(lang) {
     <a href="${lang === 'en' ? 'es/' : '../'}" lang="${lang === 'en' ? 'es' : 'en'}" hreflang="${lang === 'en' ? 'es' : 'en'}">${t(ui.other)}</a>
   </nav>
 </header>
-<nav class="rail" aria-label="${t(ui.work)}">${projects.map((p) => `<a href="#${p.id}" data-rail="${p.id}"><span>${t(p.name)}</span></a>`).join('')}</nav>
+<nav class="rail" aria-label="${t(ui.work)}">${projects.map((p) => `<a href="#${p.id}" data-rail="${p.id}"><span>${t(p.name)}</span></a>`).join('')}<a href="#profile" data-rail="profile"><span>${t(ui.sheet)}</span></a><a href="#contact" data-rail="end"><span>${t(ui.contact)}</span></a></nav>
 <main>
   <section class="stop hero" id="top" data-stop="hero">
     <div class="panel">
@@ -94,24 +94,30 @@ function page(lang) {
   </section>
 ${projects.map(project).join('\n')}
 
-  <section class="sheet" id="profile">
-    <div class="wrap">
-      <header>
-        <div><h2>Carlos García Santacruz</h2><p>${t(sheet.sub)}</p></div>
-        <a class="btn ink" href="${cv}">${t(ui.cv)}</a>
-      </header>
-      <p class="about">${t(sheet.about)}</p>
-      <h3>${t(sheet.pinout)}</h3>
+  <section class="stop" id="profile" data-stop="profile">
+    <div class="panel">
+      <h2>${t(sheet.sub)}</h2>
+      <p>${t(sheet.about)}</p>
+      <div><h3>${t(sheet.paidH)}: ${t(sheet.paidT)}</h3><p class="soft">${t(sheet.paid)}</p></div>
+      <div class="acts"><a class="btn main" href="${cv}">${t(ui.cv)}</a><a class="btn" href="https://github.com/xlydevs">GitHub</a></div>
+    </div>
+  </section>
+
+  <section class="stop" id="skills" data-stop="skills">
+    <div class="panel">
+      <h2>${t(sheet.pinout)}</h2>
       <div class="pinout" id="pinout">
         <ul class="in">${sheet.langs.map((l, i) => `<li data-a="${i}"><span>${t(l)}</span></li>`).join('')}</ul>
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${wires}</svg>
         <ul class="out">${sheet.outs.map((l, i) => `<li data-b="${i}"><span>${t(l)}</span></li>`).join('')}</ul>
       </div>
-      <div class="cols">
-        <section><h3>${t(sheet.paidH)}</h3><h4>${t(sheet.paidT)}</h4><p>${t(sheet.paid)}</p></section>
-        <section><h3>${t(sheet.waysH)}</h3><ul>${sheet.ways.map((w) => `<li>${t(w)}</li>`).join('')}</ul></section>
-      </div>
-      <h3>${t(sheet.condH)}</h3>
+      <ul class="why">${sheet.ways.map((w) => `<li>${t(w)}</li>`).join('')}</ul>
+    </div>
+  </section>
+
+  <section class="stop" id="terms" data-stop="terms">
+    <div class="panel">
+      <h2>${t(sheet.condH)}</h2>
       <table><tbody>${sheet.cond.map(([a, b]) => `<tr><th scope="row">${t(a)}</th><td>${t(b)}</td></tr>`).join('')}</tbody></table>
     </div>
   </section>

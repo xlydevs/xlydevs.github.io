@@ -34,7 +34,7 @@
     <a href="es/" lang="es" hreflang="es">Español</a>
   </nav>
 </header>
-<nav class="rail" aria-label="Work"><a href="#talkable" data-rail="talkable"><span>Talkable</span></a><a href="#openlive" data-rail="openlive"><span>openlive</span></a><a href="#toktop" data-rail="toktop"><span>toktop</span></a><a href="#8th" data-rail="8th"><span>8th</span></a><a href="#stickers" data-rail="stickers"><span>wts-createstickers</span></a><a href="#flashpad" data-rail="flashpad"><span>Flashpad</span></a></nav>
+<nav class="rail" aria-label="Work"><a href="#talkable" data-rail="talkable"><span>Talkable</span></a><a href="#openlive" data-rail="openlive"><span>openlive</span></a><a href="#toktop" data-rail="toktop"><span>toktop</span></a><a href="#8th" data-rail="8th"><span>8th</span></a><a href="#stickers" data-rail="stickers"><span>wts-createstickers</span></a><a href="#flashpad" data-rail="flashpad"><span>Flashpad</span></a><a href="#profile" data-rail="profile"><span>Profile</span></a><a href="#contact" data-rail="end"><span>Contact</span></a></nav>
 <main>
   <section class="stop hero" id="top" data-stop="hero">
     <div class="panel">
@@ -163,24 +163,30 @@
     </article>
   </section>
 
-  <section class="sheet" id="profile">
-    <div class="wrap">
-      <header>
-        <div><h2>Carlos García Santacruz</h2><p>Junior software engineer</p></div>
-        <a class="btn ink" href="assets/Carlos_Garcia_Santacruz_CV.pdf">Download CV</a>
-      </header>
-      <p class="about">I like the whole job: finding a real annoyance, designing the product, writing it in whatever language suits the platform, and shipping it with installers, documentation and automatic builds. I am looking for a team where I can do that on something bigger, ideally in applied AI or developer tools.</p>
-      <h3>What I use, and where I have shipped it</h3>
+  <section class="stop" id="profile" data-stop="profile">
+    <div class="panel">
+      <h2>Junior software engineer</h2>
+      <p>I like the whole job: finding a real annoyance, designing the product, writing it in whatever language suits the platform, and shipping it with installers, documentation and automatic builds. I am looking for a team where I can do that on something bigger, ideally in applied AI or developer tools.</p>
+      <div><h3>Paid work: B2B quote generator, 2025</h3><p class="soft">A client needed quotes that looked as good as their catalogue. I built a product configurator in JavaScript that turns a selection of items into a tailored, multi-page PDF with product drawings, and delivered it ready for their CRM integration.</p></div>
+      <div class="acts"><a class="btn main" href="assets/Carlos_Garcia_Santacruz_CV.pdf">Download CV</a><a class="btn" href="https://github.com/xlydevs">GitHub</a></div>
+    </div>
+  </section>
+
+  <section class="stop" id="skills" data-stop="skills">
+    <div class="panel">
+      <h2>What I use, and where I have shipped it</h2>
       <div class="pinout" id="pinout">
         <ul class="in"><li data-a="0"><span>Python</span></li><li data-a="1"><span>Swift</span></li><li data-a="2"><span>Rust</span></li><li data-a="3"><span>JavaScript</span></li><li data-a="4"><span>Kotlin</span></li><li data-a="5"><span>TypeScript</span></li></ul>
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path data-a="0" data-b="0" d="M0 8.33H18L82 7.14H100"/><path data-a="0" data-b="1" d="M0 8.33H18L82 21.43H100"/><path data-a="1" data-b="2" d="M0 25.00H18L82 35.71H100"/><path data-a="2" data-b="2" d="M0 41.67H18L82 35.71H100"/><path data-a="2" data-b="3" d="M0 41.67H18L82 50.00H100"/><path data-a="3" data-b="3" d="M0 58.33H18L82 50.00H100"/><path data-a="3" data-b="4" d="M0 58.33H18L82 64.29H100"/><path data-a="3" data-b="5" d="M0 58.33H18L82 78.57H100"/><path data-a="4" data-b="5" d="M0 75.00H18L82 78.57H100"/><path data-a="5" data-b="6" d="M0 91.67H18L82 92.86H100"/></svg>
         <ul class="out"><li data-b="0"><span>openlive</span></li><li data-b="1"><span>toktop</span></li><li data-b="2"><span>Talkable</span></li><li data-b="3"><span>Flashpad</span></li><li data-b="4"><span>Quote generator</span></li><li data-b="5"><span>8th</span></li><li data-b="6"><span>wts-createstickers</span></li></ul>
       </div>
-      <div class="cols">
-        <section><h3>Paid work</h3><h4>B2B quote generator, 2025</h4><p>A client needed quotes that looked as good as their catalogue. I built a product configurator in JavaScript that turns a selection of items into a tailored, multi-page PDF with product drawings, and delivered it ready for their CRM integration.</p></section>
-        <section><h3>How I work</h3><ul><li>Every repository has continuous integration, automated checks and documentation in English and Spanish.</li><li>Local first: no telemetry and no accounts of its own in any product here.</li><li>The READMEs say what does not work yet, and why.</li></ul></section>
-      </div>
-      <h3>Operating conditions</h3>
+      <ul class="why"><li>Every repository has continuous integration, automated checks and documentation in English and Spanish.</li><li>Local first: no telemetry and no accounts of its own in any product here.</li><li>The READMEs say what does not work yet, and why.</li></ul>
+    </div>
+  </section>
+
+  <section class="stop" id="terms" data-stop="terms">
+    <div class="panel">
+      <h2>Operating conditions</h2>
       <table><tbody><tr><th scope="row">Role</th><td>Junior software engineer, full time</td></tr><tr><th scope="row">Location</th><td>Remote from Spain</td></tr><tr><th scope="row">Interests</th><td>Applied AI, developer tools, product software</td></tr><tr><th scope="row">Education</th><td>Electronics and Automation Engineering, University of Zaragoza (EINA), expected 2028</td></tr><tr><th scope="row">Languages</th><td>Spanish (native), English (fluent)</td></tr></tbody></table>
     </div>
   </section>
