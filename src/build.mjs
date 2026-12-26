@@ -14,13 +14,13 @@ function page(lang) {
   const project = (p) => `
   <section class="stop" id="${p.id}" data-stop="${p.id}">
     <article class="panel">
-      <h2>${t(p.name)}</h2>
-      <p class="line">${t(p.line)}</p>
+      <p class="name"><strong>${t(p.name)}</strong> <span>${t(p.kind)}</span></p>
+      <h2>${t(p.line)}</h2>
       <p>${t(p.pitch)}</p>
       ${p.video ? `<img class="flat" src="${r}assets/media/${p.id}.webp" width="${p.video[0]}" height="${p.video[1]}" loading="lazy" alt="${t(p.name)}">` : ''}
-      <dl class="specs">${p.specs.map(([n, l]) => `<div><dt>${t(l)}</dt><dd>${t(n)}</dd></div>`).join('')}</dl>
-      <h3>${t(ui.how)}</h3>
-      <p>${t(p.how)}</p>
+      <p class="fig"><b>${t(p.fig[0])}</b> <span>${t(p.fig[1])}</span></p>
+      <ul class="why">${p.why.map(([h, d]) => `<li><strong>${t(h)}</strong> ${t(d)}</li>`).join('')}</ul>
+      <p class="how"><strong>${t(ui.how)}.</strong> ${t(p.how)}</p>
       <ul class="stack">${p.stack.map((s) => `<li>${t(s)}</li>`).join('')}</ul>
       <div class="acts">
         ${p.video ? `<button class="btn main" type="button" data-video="${p.id}" data-name="${t(p.name)}">${t(ui.demo)}</button>`
@@ -78,6 +78,7 @@ function page(lang) {
     <a href="${lang === 'en' ? 'es/' : '../'}" lang="${lang === 'en' ? 'es' : 'en'}" hreflang="${lang === 'en' ? 'es' : 'en'}">${t(ui.other)}</a>
   </nav>
 </header>
+<nav class="rail" aria-label="${t(ui.work)}">${projects.map((p) => `<a href="#${p.id}" data-rail="${p.id}"><span>${t(p.name)}</span></a>`).join('')}</nav>
 <main>
   <section class="stop hero" id="top" data-stop="hero">
     <div class="panel">

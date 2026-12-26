@@ -19,7 +19,7 @@
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Carlos García Santacruz","alternateName":"xlydevs","url":"https://xlydevs.github.io/","email":"xlydevs@gmail.com","jobTitle":"Junior software engineer","sameAs":["https://github.com/xlydevs"],"knowsLanguage":["es","en"],"knowsAbout":["Kotlin","Python","Rust","Swift","TypeScript","JavaScript"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Carlos García Santacruz","alternateName":"xlydevs","url":"https://xlydevs.github.io/","email":"xlydevs@gmail.com","jobTitle":"Junior software engineer","sameAs":["https://github.com/xlydevs"],"knowsLanguage":["es","en"],"knowsAbout":["Python","Swift","Rust","JavaScript","Kotlin","TypeScript"]}</script>
 </head>
 <body data-root="../">
 <a class="skip" href="#talkable">Saltar al contenido</a>
@@ -34,12 +34,13 @@
     <a href="../" lang="en" hreflang="en">English</a>
   </nav>
 </header>
+<nav class="rail" aria-label="Proyectos"><a href="#talkable" data-rail="talkable"><span>Talkable</span></a><a href="#openlive" data-rail="openlive"><span>openlive</span></a><a href="#toktop" data-rail="toktop"><span>toktop</span></a><a href="#8th" data-rail="8th"><span>8th</span></a><a href="#stickers" data-rail="stickers"><span>wts-createstickers</span></a><a href="#flashpad" data-rail="flashpad"><span>Flashpad</span></a></nav>
 <main>
   <section class="stop hero" id="top" data-stop="hero">
     <div class="panel">
       <h1>Carlos García Santacruz</h1>
-      <p class="line">Hago software rápido y privado que funciona en tu propio equipo.</p>
-      <p>Ingeniero de software junior en España, busco un puesto en remoto a jornada completa. Baja para encender la placa: cada módulo es un producto que he diseñado, programado y publicado.</p>
+      <p class="line">Convierto molestias de cada día en software terminado.</p>
+      <p>Seis productos diseñados, programados y publicados de principio a fin, para escritorio, Android, terminal y chat. Soy ingeniero de software junior en España, disponible en remoto a jornada completa.</p>
       <div class="acts">
         <a class="btn main" href="#talkable">Ver los proyectos</a>
         <a class="btn" href="../assets/Carlos_Garcia_Santacruz_CV.pdf">Descargar CV</a>
@@ -50,14 +51,14 @@
 
   <section class="stop" id="talkable" data-stop="talkable">
     <article class="panel">
-      <h2>Talkable</h2>
-      <p class="line">Dictado que nunca sale de tu ordenador</p>
-      <p>Mantén una tecla, habla y suelta: tus palabras aparecen en la app que estés usando. Sin suscripción, sin cuenta, sin límite de palabras y sin enviar audio a nadie.</p>
+      <p class="name"><strong>Talkable</strong> <span>App de escritorio para macOS, Windows y Linux</span></p>
+      <h2>Dilo una vez. Ya está escrito.</h2>
+      <p>Dictar suele costar una cuota al mes y dejar tu voz en el servidor de otro. Talkable es gratis y lo hace todo en tu ordenador: mantén una tecla, habla y el texto aparece donde tengas el cursor.</p>
       
-      <dl class="specs"><div><dt>sistemas de escritorio</dt><dd>3</dd></div><div><dt>segundos de audio subidos</dt><dd>0</dd></div><div><dt>instalador de Windows</dt><dd>~5 MB</dd></div></dl>
-      <h3>Lo difícil</h3>
-      <p>Un producto sobre dos bases nativas: Swift con el reconocimiento local de Apple en macOS, y Rust con whisper.cpp en Windows y Linux. Un pequeño modelo de lenguaje local corrige la puntuación y traduce, también sin conexión.</p>
-      <ul class="stack"><li>Swift</li><li>Rust</li><li>Tauri</li><li>whisper.cpp</li><li>MLX</li><li>Qwen3</li></ul>
+      <p class="fig"><b>100%</b> <span>en tu ordenador. Tu voz no se sube a ningún sitio.</span></p>
+      <ul class="why"><li><strong>Funciona en las apps que ya usas.</strong> Correo, chat, documentos, código.</li><li><strong>Escribe mejor de lo que hablas.</strong> Una IA local pone la puntuación y quita las muletillas.</li><li><strong>Traduce sin internet.</strong> Habla en un idioma y recibe el texto en otro.</li></ul>
+      <p class="how"><strong>Por dentro.</strong> Dos apps nativas tras un mismo producto: Swift en macOS y Rust en Windows y Linux, con el reconocimiento de voz y el modelo de lenguaje funcionando en el propio equipo.</p>
+      <ul class="stack"><li>Swift</li><li>Rust</li><li>Tauri</li><li>whisper.cpp</li><li>MLX</li></ul>
       <div class="acts">
         <button class="btn main" type="button" id="hold">Mantén para hablar</button>
         <a class="btn" href="https://github.com/xlydevs/talkable/releases/latest">Descargar</a>
@@ -69,13 +70,13 @@
 
   <section class="stop" id="openlive" data-stop="openlive">
     <article class="panel">
-      <h2>openlive</h2>
-      <p class="line">Todos tus directos en una sola lista</p>
-      <p>Un panel de terminal para Twitch, Kick y YouTube. Elige un canal y se abre en tu propio reproductor, donde puedes rebobinar el directo y chatear al lado.</p>
+      <p class="name"><strong>openlive</strong> <span>App de terminal, publicada en PyPI</span></p>
+      <h2>No te pierdas un directo, aunque llegues tarde.</h2>
+      <p>Twitch, Kick y YouTube quieren cada uno su pestaña. openlive reúne a todos los que ves en una lista, con los directos primero, y los abre en tu propio reproductor.</p>
       <img class="flat" src="../assets/media/openlive.webp" width="1200" height="702" loading="lazy" alt="openlive">
-      <dl class="specs"><div><dt>plataformas, una lista</dt><dd>3</dd></div><div><dt>entre actualizaciones</dt><dd>60 s</dd></div><div><dt>paquete publicado</dt><dd>PyPI</dd></div></dl>
-      <h3>Lo difícil</h3>
-      <p>Tres plataformas sin nada en común tras una sola interfaz, inicio de sesión con código sin copiar claves de API, y un reproductor propio en Lua sobre mpv que rebobina Twitch y Kick hasta el principio del directo, incluso a antes de que lo abrieras.</p>
+      <p class="fig"><b>3 → 1</b> <span>tres plataformas, una sola lista que se actualiza sola.</span></p>
+      <ul class="why"><li><strong>Rebobina hasta el principio.</strong> Llega tarde a un directo de Twitch o Kick y empieza en el minuto uno.</li><li><strong>El chat, junto al vídeo.</strong> Lee y escribe en el chat de Twitch sin navegador.</li><li><strong>Listo en un minuto.</strong> Una línea para instalarlo y un código para entrar.</li></ul>
+      <p class="how"><strong>Por dentro.</strong> Tres plataformas sin relación entre sí tras una sola interfaz, y un reproductor propio hecho en Lua sobre mpv, con su línea de tiempo, su volumen y su chat.</p>
       <ul class="stack"><li>Python</li><li>Textual</li><li>Lua</li><li>mpv</li><li>OAuth</li></ul>
       <div class="acts">
         <button class="btn main" type="button" data-video="openlive" data-name="openlive">Ver la demo</button>
@@ -88,14 +89,14 @@
 
   <section class="stop" id="toktop" data-stop="toktop">
     <article class="panel">
-      <h2>toktop</h2>
-      <p class="line">Mira en qué se van tus tokens de IA</p>
-      <p>Quien programa usa ya varias herramientas de IA a la vez, y cada una guarda su consumo en un sitio distinto. toktop las lee todas y muestra cada modelo, sesión y día, con lo que costaría a precio de API.</p>
+      <p class="name"><strong>toktop</strong> <span>Panel de terminal para desarrolladores</span></p>
+      <h2>Descubre lo que cuesta de verdad tu IA</h2>
+      <p>Cada herramienta de IA para programar lleva su propia cuenta, si es que te la enseña. toktop las reúne y responde a lo que importa: qué modelo, qué proyecto y qué día se lo han llevado todo.</p>
       <img class="flat" src="../assets/media/toktop.webp" width="1200" height="702" loading="lazy" alt="toktop">
-      <dl class="specs"><div><dt>herramientas de IA</dt><dd>15</dd></div><div><dt>entre lecturas en vivo</dt><dd>2 s</dd></div><div><dt>telemetría</dt><dd>0</dd></div></dl>
-      <h3>Lo difícil</h3>
-      <p>Quince herramientas que apuntan su consumo cada una a su manera, convertidas en un historial coherente. Solo lee lo que cambia, así que cada comprobación tarda milisegundos aunque haya gigas de registros, y tus totales se conservan cuando una herramienta borra sesiones antiguas.</p>
-      <ul class="stack"><li>Python</li><li>Textual</li><li>SQLite</li><li>OpenRouter</li></ul>
+      <p class="fig"><b>15</b> <span>herramientas de IA en una vista, de Claude Code a Codex y Gemini.</span></p>
+      <ul class="why"><li><strong>Compara antes de cambiar.</strong> Mira cuánto costaría el mismo trabajo con otro modelo.</li><li><strong>Míralo en directo.</strong> Tokens por minuto y sesiones abiertas, al momento.</li><li><strong>Conserva tu historial.</strong> Los totales siguen ahí aunque desinstales una herramienta.</li></ul>
+      <p class="how"><strong>Por dentro.</strong> Cada herramienta guarda los datos a su manera. toktop lo convierte todo en una sola base de datos y lee solo lo que cambia: revisa gigas de registros en milisegundos.</p>
+      <ul class="stack"><li>Python</li><li>Textual</li><li>SQLite</li></ul>
       <div class="acts">
         <button class="btn main" type="button" data-video="toktop" data-name="toktop">Ver la demo</button>
         <a class="btn" href="https://github.com/xlydevs/toktop#install">Instalar</a>
@@ -107,14 +108,14 @@
 
   <section class="stop" id="8th" data-stop="8th">
     <article class="panel">
-      <h2>8th</h2>
-      <p class="line">Tu biblioteca de música, como se merece</p>
-      <p>Un reproductor Android para la música que es tuya. Letras sincronizadas, estadísticas de escucha, listas, colores sacados de cada portada y Android Auto para el coche. Sin streaming ni cuentas.</p>
+      <p class="name"><strong>8th</strong> <span>Reproductor de música para Android</span></p>
+      <h2>La música que es tuya merece un gran reproductor</h2>
+      <p>8th convierte una carpeta de archivos en una biblioteca que apetece abrir: letras que siguen la canción, colores sacados de cada portada y un inicio que recuerda lo que te gusta.</p>
       <img class="flat" src="../assets/media/8th.webp" width="1200" height="700" loading="lazy" alt="8th">
-      <dl class="specs"><div><dt>líneas de Kotlin</dt><dd>30k</dd></div><div><dt>versión pública firmada</dt><dd>v1.3</dd></div><div><dt>versiones de Android</dt><dd>7.0+</dd></div></dl>
-      <h3>Lo difícil</h3>
-      <p>Mi proyecto más grande, todo nativo: un único servicio de reproducción alimenta el móvil, la tableta, la notificación y el coche. En pantalla está su parte más nueva, aún en desarrollo: un reproductor web que sirve el propio móvil por wifi.</p>
-      <ul class="stack"><li>Kotlin</li><li>Jetpack Compose</li><li>Media3</li><li>Coroutines</li><li>Android Auto</li></ul>
+      <p class="fig"><b>3</b> <span>pantallas, un reproductor: móvil, tableta y coche.</span></p>
+      <ul class="why"><li><strong>Tu año en música, cualquier día.</strong> Canciones favoritas, rachas y hábitos por semana, mes o año.</li><li><strong>También en el coche.</strong> Android Auto con búsqueda, cola y voz.</li><li><strong>Nadie más escucha.</strong> Sin cuenta, sin streaming y sin analíticas.</li></ul>
+      <p class="how"><strong>Por dentro.</strong> Mi proyecto más grande, todo en Kotlin nativo: un solo motor de reproducción mueve todas las pantallas. La demo enseña lo más nuevo, aún en desarrollo: un reproductor web servido por el propio móvil.</p>
+      <ul class="stack"><li>Kotlin</li><li>Jetpack Compose</li><li>Media3</li><li>Android Auto</li></ul>
       <div class="acts">
         <button class="btn main" type="button" data-video="8th" data-name="8th">Ver la demo</button>
         <a class="btn" href="https://github.com/xlydevs/8th/releases/latest">Descargar APK</a>
@@ -126,14 +127,14 @@
 
   <section class="stop" id="stickers" data-stop="stickers">
     <article class="panel">
-      <h2>wts-createstickers</h2>
-      <p class="line">Pega un enlace y recibe un sticker</p>
-      <p>Un bot de WhatsApp sin comandos que aprender. Envía una foto, un vídeo o un enlace de X, TikTok o Instagram y responde con el sticker hecho, animado y con sonido si quieres.</p>
+      <p class="name"><strong>wts-createstickers</strong> <span>Bot de WhatsApp</span></p>
+      <h2>Cualquier vídeo, ahora un sticker. Y con sonido.</h2>
+      <p>El mejor momento de un vídeo tiene que estar en el grupo. Envía al bot una foto, un vídeo o un enlace de X, TikTok o Instagram y te contesta con el sticker, listo para usar.</p>
       <img class="flat" src="../assets/media/stickers.webp" width="460" height="780" loading="lazy" alt="wts-createstickers">
-      <dl class="specs"><div><dt>redes sociales</dt><dd>3</dd></div><div><dt>límite que siempre respeta</dt><dd>500 KB</dd></div><div><dt>comandos que aprender</dt><dd>0</dd></div></dl>
-      <h3>Lo difícil</h3>
-      <p>Los stickers con sonido son tan nuevos que la librería de WhatsApp que usa no los admitía, así que añadí yo ese tipo de mensaje. Después baja calidad, fotogramas y duración hasta que cada sticker cabe en el límite de WhatsApp.</p>
-      <ul class="stack"><li>TypeScript</li><li>Node.js</li><li>ffmpeg</li><li>Baileys</li><li>yt-dlp</li></ul>
+      <p class="fig"><b>1</b> <span>mensaje y ya está. Sin comandos, sin editor y sin otra app.</span></p>
+      <ul class="why"><li><strong>Stickers que se oyen.</strong> Pregunta en una encuesta si quieres conservar el sonido.</li><li><strong>Siempre con el tamaño justo.</strong> La calidad se ajusta sola hasta que WhatsApp lo admite.</li><li><strong>Solo donde tú lo invitas.</strong> Responde en los chats que elijas y no guarda nada.</li></ul>
+      <p class="how"><strong>Por dentro.</strong> Los stickers con sonido eran tan nuevos que la librería de WhatsApp no los admitía. Esa parte la programé yo.</p>
+      <ul class="stack"><li>TypeScript</li><li>Node.js</li><li>ffmpeg</li><li>Baileys</li></ul>
       <div class="acts">
         <button class="btn main" type="button" data-video="stickers" data-name="wts-createstickers">Ver la demo</button>
         <a class="btn" href="https://github.com/xlydevs/wts-createstickers#install">Instalar</a>
@@ -145,13 +146,13 @@
 
   <section class="stop" id="flashpad" data-stop="flashpad">
     <article class="panel">
-      <h2>Flashpad</h2>
-      <p class="line">Un editor de texto que se abre antes de que termines de pensarlo</p>
-      <p>Para cuando solo quieres corregir una línea. Pestañas, buscar y reemplazar, Markdown y casi cualquier archivo de texto, en una app que se abre en un parpadeo y no deja nada en marcha al cerrarla.</p>
+      <p class="name"><strong>Flashpad</strong> <span>Editor de texto de escritorio</span></p>
+      <h2>Abierto antes de que termines de pensarlo</h2>
+      <p>Cambiar una línea no debería obligarte a esperar a un entorno de desarrollo entero. Flashpad se abre, lo corriges, lo cierras y no se queda nada funcionando por detrás.</p>
       <img class="flat" src="../assets/media/flashpad.webp" width="1200" height="694" loading="lazy" alt="Flashpad">
-      <dl class="specs"><div><dt>hasta poder escribir, en Apple Silicon</dt><dd>0.4 s</dd></div><div><dt>la app entera</dt><dd>~4 MB</dd></div><div><dt>conexiones de red</dt><dd>0</dd></div></dl>
-      <h3>Lo difícil</h3>
-      <p>Velocidad a base de decir que no: núcleo en Rust, la vista web que ya trae el sistema y una interfaz en un solo archivo, sin framework. Lo que frenaría el arranque se dejó fuera a propósito.</p>
+      <p class="fig"><b>0.4 s</b> <span>desde que lo abres hasta que escribes, en Apple Silicon.</span></p>
+      <ul class="why"><li><strong>Abre casi cualquier texto.</strong> Notas, Markdown, configuración, código y registros, en pestañas.</li><li><strong>Buscar y reemplazar, bien hecho.</strong> Todas las coincidencias a la vista y todo se puede deshacer.</li><li><strong>No se mete en medio.</strong> Sin cuenta, sin red y sin telemetría.</li></ul>
+      <p class="how"><strong>Por dentro.</strong> La velocidad es una decisión de diseño: núcleo en Rust, la vista web que ya trae tu sistema y ningún framework. La app entera pesa unos 4 MB.</p>
       <ul class="stack"><li>Rust</li><li>Tauri 2</li><li>JavaScript</li></ul>
       <div class="acts">
         <button class="btn main" type="button" data-video="flashpad" data-name="Flashpad">Ver la demo</button>
@@ -171,9 +172,9 @@
       <p class="about">Me gusta el trabajo completo: dar con una molestia real, diseñar el producto, escribirlo en el lenguaje que pida la plataforma y publicarlo con instaladores, documentación y compilación automática. Busco un equipo donde hacer eso a mayor escala, a ser posible en IA aplicada o herramientas para desarrolladores.</p>
       <h3>Qué uso y dónde lo he publicado</h3>
       <div class="pinout" id="pinout">
-        <ul class="in"><li data-a="0"><span>Kotlin</span></li><li data-a="1"><span>Python</span></li><li data-a="2"><span>Rust</span></li><li data-a="3"><span>Swift</span></li><li data-a="4"><span>TypeScript</span></li><li data-a="5"><span>JavaScript</span></li></ul>
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path data-a="0" data-b="0" d="M0 8.33H18L82 7.14H100"/><path data-a="1" data-b="1" d="M0 25.00H18L82 21.43H100"/><path data-a="1" data-b="2" d="M0 25.00H18L82 35.71H100"/><path data-a="2" data-b="3" d="M0 41.67H18L82 50.00H100"/><path data-a="2" data-b="4" d="M0 41.67H18L82 64.29H100"/><path data-a="3" data-b="3" d="M0 58.33H18L82 50.00H100"/><path data-a="4" data-b="5" d="M0 75.00H18L82 78.57H100"/><path data-a="5" data-b="6" d="M0 91.67H18L82 92.86H100"/><path data-a="5" data-b="4" d="M0 91.67H18L82 64.29H100"/><path data-a="5" data-b="0" d="M0 91.67H18L82 7.14H100"/></svg>
-        <ul class="out"><li data-b="0"><span>8th</span></li><li data-b="1"><span>openlive</span></li><li data-b="2"><span>toktop</span></li><li data-b="3"><span>Talkable</span></li><li data-b="4"><span>Flashpad</span></li><li data-b="5"><span>wts-createstickers</span></li><li data-b="6"><span>Presupuestos B2B</span></li></ul>
+        <ul class="in"><li data-a="0"><span>Python</span></li><li data-a="1"><span>Swift</span></li><li data-a="2"><span>Rust</span></li><li data-a="3"><span>JavaScript</span></li><li data-a="4"><span>Kotlin</span></li><li data-a="5"><span>TypeScript</span></li></ul>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path data-a="0" data-b="0" d="M0 8.33H18L82 7.14H100"/><path data-a="0" data-b="1" d="M0 8.33H18L82 21.43H100"/><path data-a="1" data-b="2" d="M0 25.00H18L82 35.71H100"/><path data-a="2" data-b="2" d="M0 41.67H18L82 35.71H100"/><path data-a="2" data-b="3" d="M0 41.67H18L82 50.00H100"/><path data-a="3" data-b="3" d="M0 58.33H18L82 50.00H100"/><path data-a="3" data-b="4" d="M0 58.33H18L82 64.29H100"/><path data-a="3" data-b="5" d="M0 58.33H18L82 78.57H100"/><path data-a="4" data-b="5" d="M0 75.00H18L82 78.57H100"/><path data-a="5" data-b="6" d="M0 91.67H18L82 92.86H100"/></svg>
+        <ul class="out"><li data-b="0"><span>openlive</span></li><li data-b="1"><span>toktop</span></li><li data-b="2"><span>Talkable</span></li><li data-b="3"><span>Flashpad</span></li><li data-b="4"><span>Presupuestos B2B</span></li><li data-b="5"><span>8th</span></li><li data-b="6"><span>wts-createstickers</span></li></ul>
       </div>
       <div class="cols">
         <section><h3>Trabajo remunerado</h3><h4>Generador de presupuestos B2B, 2025</h4><p>Un cliente necesitaba presupuestos a la altura de su catálogo. Programé un configurador en JavaScript que convierte una selección de productos en un PDF a medida, de varias páginas y con dibujos del producto, y lo entregué listo para que lo integraran en su CRM.</p></section>
