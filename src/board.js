@@ -450,6 +450,29 @@ function start() {
     rail.forEach((x) => { const on = x.dataset.rail === k; x.classList.toggle('now', on); if (on) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
   }
 
+  // A hop: the camera rises, crosses the board in a straight line and lands on the chosen module.
+  const baseLook = new THREE.Vector3(), baseDir = new THREE.Vector3();
+  let hop = null;
+  function startHop(to, scroll) {
+    pose(ids[to], v1, dir);
+    const gap = v1.distanceTo(baseLook);
+    hop = { to, scroll, t: 0, time: 1.25 + gap / 90, lift: Math.min(1.3, 0.35 + gap / 60), pos, len: sig.uHead.value, look: baseLook.clone(), dir: baseDir.clone(), panel: Math.round(pos) };
+  }
+  const landing = (i) => (i === 0 ? 0 : wide ? marks[i][0] + 2 : secs[i].getBoundingClientRect().top + scrollY);
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]'); if (!a || calm || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const i = secs.findIndex((x) => x.id === a.getAttribute('href').slice(1));
+    const sheet = paper.getBoundingClientRect(), covered = sheet.top < innerHeight && sheet.bottom > 0;
+    // Neighbours are already a short, smooth trip.
+    if (i < 0 || (!hop && !covered && Math.abs(i - pos) < 1.5)) return;
+    e.preventDefault(); history.pushState(null, '', a.getAttribute('href'));
+    // The camera rests while the profile hides it, so bring it up to date before leaving.
+    if (covered && !hop) { pos = Math.round(where()); pose(ids[pos], baseLook, baseDir); }
+    startHop(i, true);
+    if (covered) { hop.scroll = false; scrollTo({ top: landing(i), behavior: 'instant' }); }
+    secs[i].tabIndex = -1; secs[i].focus({ preventScroll: true });
+  });
+
   function frame(now) {
     requestAnimationFrame(frame);
     const dt = Math.min(0.05, (now - clock) / 1000), raw = now - clock; clock = now;
@@ -457,13 +480,25 @@ function start() {
     if (document.hidden || dlg.open || (r.top <= 0 && r.bottom >= innerHeight)) return;
     if (raw > 26 && raw < 200 && ++slow > 90 && dpr > 1) { dpr = Math.max(1, dpr - 0.35); slow = 0; dirty = true; size(); } else if (raw < 20 && slow > 0) slow -= 0.5;
 
-    const goal = where(); pos = calm || Math.abs(goal - pos) > 2.5 ? goal : pos + (goal - pos) * (1 - Math.exp(-dt * 7));
+    const goal = where();
+    if (calm) pos = goal;
+    else if (!hop) { if (Math.abs(goal - pos) > 2.5) startHop(Math.round(goal), false); else pos += (goal - pos) * (1 - Math.exp(-dt * 7)); }
+    let hopK = 0;
+    if (hop) {
+      hop.t = Math.min(1, hop.t + dt / hop.time); hopK = ease(hop.t); pos = hop.pos + (hop.to - hop.pos) * hopK;
+      if (hop.scroll && hop.t > 0.16) { hop.scroll = false; scrollTo({ top: landing(hop.to), behavior: 'instant' }); }
+    }
     const i = Math.min(ids.length - 1, Math.floor(pos)), f = pos - i, a = ids[i], b = ids[Math.min(i + 1, ids.length - 1)];
     pose(a, v1, dir); const d1 = dir.clone(); pose(b, v2, dir);
     look.copy(v1).lerp(v2, f); dir.lerpVectors(d1, dir, f);
     const travel = Math.sin(Math.PI * f); if (b !== 'end') dir.multiplyScalar(1 + travel * 0.3);
+    if (hop) {
+      pose(ids[hop.to], v1, dir); look.copy(hop.look).lerp(v1, hopK); dir.lerpVectors(hop.dir, dir, hopK);
+      const up = Math.sin(Math.PI * hopK); dir.multiplyScalar(1 + up * hop.lift); dir.y *= 1 + up * 0.25;
+    }
+    baseLook.copy(look); baseDir.copy(dir);
     born += dt; if (!calm && born < 2.6) { const k = 1 - Math.min(1, born / 2.6), e = k * k * k; dir.multiplyScalar(1 + e * 0.9); dir.applyAxisAngle(v2.set(0, 1, 0), e * 0.9); }
-    panels.forEach((x, n) => { const o = wide && !calm ? Math.max(0, Math.min(1, 1.75 - Math.abs(pos - n) * 3.4)) : 1; if (x.o !== o) { x.o = o; x.style.opacity = o; x.style.visibility = o || x.contains(document.activeElement) ? '' : 'hidden'; } });
+    panels.forEach((x, n) => { const o = !wide || calm ? 1 : hop ? (n === hop.panel && hop.scroll ? 1 - hop.t / 0.16 : n === hop.to && !hop.scroll ? Math.max(0, (hop.t - 0.72) / 0.28) : 0) : Math.max(0, Math.min(1, 1.75 - Math.abs(pos - n) * 3.4)); if (x.o !== o) { x.o = o; x.style.opacity = o; x.style.visibility = o || x.contains(document.activeElement) ? '' : 'hidden'; } });
     if (!calm) { px += (mx - px) * 0.05; py += (my - py) * 0.05; dir.applyAxisAngle(v2.set(0, 1, 0), -px * 0.07 + Math.sin(now / 4200) * 0.012); dir.y *= 1 - py * 0.05; }
     cam.position.copy(look).add(dir); cam.lookAt(look);
     const far = dir.length(); scene.fog.near = far * 1.25; scene.fog.far = far * 2.7 + 14;
@@ -472,10 +507,10 @@ function start() {
     const wideShot = far > 80 ? 52 : 24; if (sun.shadow.camera.right !== wideShot) { Object.assign(sun.shadow.camera, { left: -wideShot, right: wideShot, top: wideShot, bottom: -wideShot, far: wideShot * 3.4 }); sun.shadow.camera.updateProjectionMatrix(); }
     if (wideShot > 24) sun.position.copy(look).add(v2.set(-32, 64, 19));
 
-    setCurrent(ids[Math.round(pos)]);
+    if (!hop || hop.t > 0.5) setCurrent(ids[hop ? hop.to : Math.round(pos)]);
     if (tint[cur]) { const [sx, sz] = P[cur]; spill.position.set(sx, 6.5, sz + 4.6); spill.color.setHex(tint[cur]); spill.intensity = 24 * Math.max(0, 1 - Math.abs(pos - ids.indexOf(cur)) * 2.4); } else spill.intensity = 0;
     const T = calm ? 0 : now / 1000; sig.uTime.value = T;
-    const L = stops[a].len + (stops[b].len - stops[a].len) * f; sig.uHead.value = L;
+    const L = hop ? hop.len + (stops[ids[hop.to]].len - hop.len) * hopK : stops[a].len + (stops[b].len - stops[a].len) * f; sig.uHead.value = L;
     bootT += dt;
     ids.forEach((k, n) => { if (power[k]) { const lit = calm ? (pos >= n - 0.4 ? 1 : 0.12) : Math.max(0.07, Math.min(1, (pos - (n - 0.42)) * 3.4)); power[k](lit); } });
     const near = (k, m = 0.6) => Math.max(0, 1 - Math.abs(pos - ids.indexOf(k)) / m), past = (k) => Math.max(0, Math.min(1, (pos - ids.indexOf(k) + 0.4) * 2.5));
@@ -487,6 +522,7 @@ function start() {
     disc.rotation.y -= calm ? 0 : dt * 3.4 * past('8th');
     if (cur === 'flashpad') timer(calm ? 0.4 : Math.min(0.4, (bootT % 5) * 0.4)); 
     portGlow.forEach((l) => l(past('end') * (0.6 + 0.4 * Math.sin(T * 3))));
+    if (hop && hop.t >= 1) { pos = hop.to; hop = null; }
     renderer.render(scene, cam);
     document.body.classList.add('live');
   }
