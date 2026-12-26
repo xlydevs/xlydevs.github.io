@@ -1,0 +1,98 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R /Annots [7 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R] >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 3580 >>
+stream
+BT /F2 31 Tf 0.07 0.15 0.20 rg 1 0 0 1 48 782 Tm (Carlos GarcÌa Santacruz) Tj ET
+BT /F2 16 Tf 0.08 0.38 0.44 rg 1 0 0 1 48 752 Tm (Junior Software Engineer) Tj ET
+BT /F1 10 Tf 0.08 0.38 0.44 rg 1 0 0 1 48 727 Tm (xlydevs@gmail.com) Tj ET
+BT /F1 10 Tf 0.08 0.38 0.44 rg 1 0 0 1 181 727 Tm (Portfolio) Tj ET
+BT /F1 10 Tf 0.08 0.38 0.44 rg 1 0 0 1 242 727 Tm (GitHub) Tj ET
+BT /F1 10 Tf 0.14 0.18 0.23 rg 1 0 0 1 305 727 Tm (Full-time remote from Spain) Tj ET
+0.76 0.84 0.87 RG 0.6 w 48 714 m 547 714 l S
+BT /F1 11 Tf 0.14 0.18 0.23 rg 1 0 0 1 48 693 Tm (Junior software engineer focused on building practical tools for developers and end users.) Tj ET
+BT /F1 11 Tf 0.14 0.18 0.23 rg 1 0 0 1 48 678 Tm (Published open-source software for desktop, Android and the terminal, and delivered a paid) Tj ET
+BT /F1 11 Tf 0.14 0.18 0.23 rg 1 0 0 1 48 663 Tm (B2B web tool. Looking for a full-time remote role, with a particular interest in applied AI) Tj ET
+BT /F1 11 Tf 0.14 0.18 0.23 rg 1 0 0 1 48 648 Tm (and developer tools.) Tj ET
+BT /F2 13 Tf 0.08 0.38 0.44 rg 1 0 0 1 48 621 Tm (Selected Experience) Tj ET
+0.76 0.84 0.87 RG 0.6 w 48 615 m 547 615 l S
+BT /F2 11 Tf 0.14 0.18 0.23 rg 1 0 0 1 48 596 Tm (B2B Quote Generator | Paid project, 2025) Tj ET
+BT /F1 11 Tf 0.14 0.18 0.23 rg 1 0 0 1 48 580 Tm (Built a standalone JavaScript product configurator that generated tailored, multi-page PDF) Tj ET
+BT /F1 11 Tf 0.14 0.18 0.23 rg 1 0 0 1 48 565 Tm (quotes with product drawings from catalog selections. Delivered it for planned integration) Tj ET
+BT /F1 11 Tf 0.14 0.18 0.23 rg 1 0 0 1 48 550 Tm (into the clientís CRM.) Tj ET
+BT /F2 13 Tf 0.08 0.38 0.44 rg 1 0 0 1 48 520 Tm (Open-Source Projects) Tj ET
+0.76 0.84 0.87 RG 0.6 w 48 514 m 547 514 l S
+BT /F2 11 Tf 0.14 0.18 0.23 rg 1 0 0 1 48 495 Tm (Talkable | On-device dictation) Tj ET
+BT /F1 11 Tf 0.14 0.18 0.23 rg 1 0 0 1 48 479 Tm (Built desktop dictation tools with native Swift on macOS and Rust/Tauri on Windows and) Tj ET
+BT /F1 11 Tf 0.14 0.18 0.23 rg 1 0 0 1 48 464 Tm (Linux. Speech recognition runs on-device; the Windows and Linux builds use whisper.cpp.) Tj ET
+BT /F2 11 Tf 0.14 0.18 0.23 rg 1 0 0 1 48 437 Tm (openlive | Live-stream dashboard) Tj ET
+BT /F1 11 Tf 0.14 0.18 0.23 rg 1 0 0 1 48 421 Tm (Published a Python and Textual terminal app on PyPI that combines Twitch, Kick and YouTube) Tj ET
+BT /F1 11 Tf 0.14 0.18 0.23 rg 1 0 0 1 48 406 Tm (streams. Integrated mpv playback with live rewind.) Tj ET
+BT /F2 11 Tf 0.14 0.18 0.23 rg 1 0 0 1 48 379 Tm (8th | Android music player) Tj ET
+BT /F1 11 Tf 0.14 0.18 0.23 rg 1 0 0 1 48 363 Tm (Built a local music player with Kotlin, Jetpack Compose and Media3, supporting background) Tj ET
+BT /F1 11 Tf 0.14 0.18 0.23 rg 1 0 0 1 48 348 Tm (playback, queue management and synchronized lyrics.) Tj ET
+BT /F2 13 Tf 0.08 0.38 0.44 rg 1 0 0 1 48 318 Tm (Education) Tj ET
+0.76 0.84 0.87 RG 0.6 w 48 312 m 547 312 l S
+BT /F2 11 Tf 0.14 0.18 0.23 rg 1 0 0 1 48 293 Tm (University of Zaragoza \(EINA\) | Expected graduation: 2028) Tj ET
+BT /F1 11 Tf 0.14 0.18 0.23 rg 1 0 0 1 48 277 Tm (Degree in Electronics and Automation Engineering.) Tj ET
+BT /F2 13 Tf 0.08 0.38 0.44 rg 1 0 0 1 48 247 Tm (Skills) Tj ET
+0.76 0.84 0.87 RG 0.6 w 48 241 m 547 241 l S
+BT /F1 11 Tf 0.14 0.18 0.23 rg 1 0 0 1 48 222 Tm (JavaScript, Python, Kotlin, Swift, Rust, Git, GitHub Actions.) Tj ET
+BT /F2 13 Tf 0.08 0.38 0.44 rg 1 0 0 1 48 196 Tm (Languages) Tj ET
+0.76 0.84 0.87 RG 0.6 w 48 190 m 547 190 l S
+BT /F1 11 Tf 0.14 0.18 0.23 rg 1 0 0 1 48 171 Tm (Spanish \(native\), English \(fluent\).) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Annot /Subtype /Link /Rect [48 724 168 739] /Border [0 0 0] /A << /S /URI /URI (mailto:xlydevs@gmail.com) >> >>
+endobj
+8 0 obj
+<< /Type /Annot /Subtype /Link /Rect [181 724 226 739] /Border [0 0 0] /A << /S /URI /URI (https://xlydevs.github.io/) >> >>
+endobj
+9 0 obj
+<< /Type /Annot /Subtype /Link /Rect [242 724 281 739] /Border [0 0 0] /A << /S /URI /URI (https://github.com/xlydevs) >> >>
+endobj
+10 0 obj
+<< /Type /Annot /Subtype /Link /Rect [48 492 223 507] /Border [0 0 0] /A << /S /URI /URI (https://github.com/xlydevs/talkable) >> >>
+endobj
+11 0 obj
+<< /Type /Annot /Subtype /Link /Rect [48 434 223 449] /Border [0 0 0] /A << /S /URI /URI (https://github.com/xlydevs/openlive) >> >>
+endobj
+12 0 obj
+<< /Type /Annot /Subtype /Link /Rect [48 376 223 391] /Border [0 0 0] /A << /S /URI /URI (https://github.com/xlydevs/8th) >> >>
+endobj
+xref
+0 13
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000306 00000 n 
+0000000403 00000 n 
+0000000505 00000 n 
+0000004136 00000 n 
+0000004273 00000 n 
+0000004413 00000 n 
+0000004553 00000 n 
+0000004702 00000 n 
+0000004851 00000 n 
+trailer
+<< /Size 13 /Root 1 0 R >>
+startxref
+4995
+%%EOF
