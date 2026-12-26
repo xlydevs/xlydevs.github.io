@@ -7,6 +7,7 @@ Mi portfolio, dibujado como una placa de circuito en 3D: cada proyecto es un mó
 ## Editar
 
 - `src/content.mjs`: todos los textos, en inglés y español.
+- `src/plan.mjs`: dónde va cada módulo. `src/layout.mjs` coloca las piezas pequeñas y traza todas las pistas; la compilación falla si dos se cruzan o queda una patilla suelta.
 - `src/board.js`: la placa 3D (three.js).
 - `assets/site.css`: estilos. `style.css` es de las páginas propias de openlive.
 - `assets/media/`: vídeos e imágenes de las demos. `index.html`, `es/index.html` y `assets/board.js` se generan.

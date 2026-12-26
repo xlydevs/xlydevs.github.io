@@ -8,6 +8,7 @@ My portfolio, drawn as one 3D circuit board: each project is a module on it, run
 
 - `src/content.mjs`: every word on the page, in English and Spanish.
 - `src/board.js`: the 3D board (three.js).
+- `src/plan.mjs`: where each module sits. `src/layout.mjs` places the small parts and routes every trace; the build fails if two of them cross or a pad is left loose.
 - `assets/site.css`: styles. `style.css` belongs to openlive's own pages.
 - `assets/media/`: demo videos and stills. `index.html`, `es/index.html` and `assets/board.js` are generated.
 
