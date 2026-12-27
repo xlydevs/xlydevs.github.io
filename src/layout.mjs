@@ -16,7 +16,7 @@ for (const x of [B.x0, B.x1]) for (const z of [B.z0, B.z1]) wall(x - 5.2, x + 5.
 for (const [k, [x, z]] of Object.entries(P)) if (k !== 'hero') wall(x - HALF - 0.4, x + HALF + 0.4, z - 5.4, z + 5.8);
 wall(-5.1, 5.1, -5.1, 5.1);
 for (const s of segs) for (let i = 1; i < s.length; i++) { const [a, b] = [s[i - 1], s[i]], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.2); for (let t = 0; t <= n; t++) { const x = a[0] + ((b[0] - a[0]) * t) / n, z = a[1] + ((b[1] - a[1]) * t) / n; wall(x - 1.65, x + 1.65, z - 1.65, z + 1.65); } }
-wall(33.6, 44.4, -11.4, -5); // antenna
+wall(P.openlive[0] - 5.4, P.openlive[0] + 5.4, -11.4, -5); // antenna
 
 for (const [k, [x, z]] of Object.entries(P)) if (k !== 'hero') wall(x - 5.4, x + 5.4, z + 8, z + (z ? 11 : 10)); // names
 
@@ -101,7 +101,7 @@ const kinds = {
 };
 const later = [], GAP = 3;
 const fill = (x0, x1, z, order) => { let k = 0; for (let x = x0; x < x1; x = +(x + 0.3).toFixed(1)) { const t = kinds[order[k % order.length]]; if (empty(x - t.w, x + t.w, z - t.d, z + t.d)) { later.push(...t.put(x, z)); k++; x += t.w + GAP; } } };
-fill(8.1, 34, -8.4, ['ic', 'bank', 'ic']); fill(44.4, 70, -8.4, ['ic', 'bank', 'ic']);
+fill(8.1, 88, -8.4, ['ic', 'bank', 'ic']); fill(68, 88, 0, ['power', 'bank']); fill(68, 84, 24.9, ['ic', 'bank']);
 fill(-9, 66, 12.6, ['ic', 'power', 'ic', 'bank']);
 
 settle(later.filter((a) => !a.done).map((a) => [a, 2])); // first, while there is room around them

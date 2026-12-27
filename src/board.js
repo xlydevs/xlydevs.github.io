@@ -221,7 +221,7 @@ function start() {
   const power = {}, screens = {}, movers = [], hits = [];
   const tilt = 0.62;
   const shineT = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), q = g.createLinearGradient(256, 0, 90, 230); q.addColorStop(0, '#fff'); q.addColorStop(0.42, '#666'); q.addColorStop(0.425, '#000'); g.fillStyle = q; g.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c); })();
-  const tint = { talkable: 0xeaf2ff, openlive: 0x7a8cff, toktop: 0x6fa0ff, '8th': 0xffa24a, stickers: 0x8fb0ff, flashpad: 0xfffaf0 };
+  const tint = { mittens: 0xffa6c4, talkable: 0xeaf2ff, openlive: 0x7a8cff, toktop: 0x6fa0ff, '8th': 0xffa24a, stickers: 0x8fb0ff, flashpad: 0xfffaf0 };
   function display(id, w, h, map, name) {
     const [x, z] = P[id], g = new THREE.Group(); g.position.set(x, 0.7, z + 1.3); g.rotation.x = -tilt; scene.add(g);
     const cy = h / 2 + 0.6;
@@ -250,10 +250,24 @@ function start() {
     v.addEventListener('playing', () => { if (!d.film) { d.film = tex(new THREE.VideoTexture(v)); } d.mat.map = d.film; d.mat.needsUpdate = true; }, { once: true });
     v.src = media(id, 'mp4'); screens[id] = v;
     // Start where the demo is already showing something.
-    v.addEventListener('loadedmetadata', () => { v.currentTime = { stickers: 9, '8th': 7, toktop: 5 }[id] || 0; }, { once: true });
+    v.addEventListener('loadedmetadata', () => { v.currentTime = { mittens: 6.4, stickers: 9, '8th': 7, toktop: 5 }[id] || 0; }, { once: true });
   }
 
-  /* U2 Talkable: button, microphone, level meter and a simulated dictation */
+  /* U2 MittensAI: the key that wakes it and the two arrows that answer its questions */
+  filmed('mittens', 11.4, 6.67, 'MittensAI');
+  const keys = (() => {
+    const [x, z] = P.mittens, cap = (sign, dx, w, color, ink) => {
+      const g = new THREE.Group(); g.position.set(x + dx, 0, z + 3.9); scene.add(g);
+      add(box(w + 0.3, 0.3, w + 0.3), M.black, x + dx, 0.16, z + 3.9); add(new RoundedBoxGeometry(w, 0.7, w, 3, 0.16), std(color, 0.5), 0, 0.72, 0, g);
+      const s = print(sign, w * 0.62, 0, 0, { color: ink, y: 1.08, weight: 600, parent: g }); s.material.toneMapped = false; return (on) => { g.position.y += ((on ? -0.28 : 0) - g.position.y) * 0.3; };
+    };
+    wire('mittens', [[5.4, 3.9], [5.4, 2.8], [4.7, 2.1], [3, 2.1]], [[4.6, 3.9], [4.6, 2.9], [4.2, 2.5], [3, 2.5]], [[-6.2, 3.9], [-6.2, 2.8], [-5.5, 2.1], [-3, 2.1]], [[-4.4, 3.9], [-4.4, 2.8], [-4.1, 2.5], [-3, 2.5]]);
+    const talk = cap('⌥', 5.4, 2.4, 0xff5c93, '#2a0a1c'), no = cap('←', -6.2, 1.4, 0xf1efe8, '#1b2420'), yes = cap('→', -4.4, 1.4, 0xf1efe8, '#1b2420');
+    // Pressed at the same moments as in the film.
+    return (t) => { talk((t > 0.5 && t < 3.8) || (t > 9.8 && t < 11.4)); no(false); yes(t > 14.5 && t < 14.9); };
+  })();
+
+  /* U3 Talkable: button, microphone, level meter and a simulated dictation */
   const talk = { t: 0, on: false, held: false, n: 0, level: 0 };
   {
     const c = document.createElement('canvas'); c.width = 1200; c.height = 702; const g = c.getContext('2d'), t = tex(new THREE.CanvasTexture(c));
@@ -299,13 +313,13 @@ function start() {
     b.addEventListener('keyup', () => { talk.release(); b.classList.remove('on'); });
   }
 
-  /* U3 openlive: one lamp per platform and a printed antenna */
+  /* U4 openlive: one lamp per platform and a printed antenna */
   filmed('openlive', 11.4, 6.67, 'openlive');
   const lamps = [0xa970ff, 0x53fc18, 0xff4b3e].map((c, i) => { const x = P.openlive[0] + 3.95 + i * 1.3, z = P.openlive[1] + 3.8; print(['TW', 'KI', 'YT'][i], 0.6, x, z + 0.8); return led(x, z, c); });
   wire('openlive', [[3.95, 3.8], [3.95, 2.9], [3.55, 2.5], [3, 2.5]], [[5.25, 3.8], [5.25, 2.9], [4.45, 2.1], [3, 2.1]], [[6.55, 3.8], [6.55, 2.9], [5.35, 1.7], [3, 1.7]]);
   { const [x, z] = P.openlive, pts = [[x - 4.55, z - 1], [x - 4.55, z - 8]]; for (let i = 0; i < 7; i++) { const a = x - 4.55 + i * 1.3, up = i % 2 ? -8 : -10.8; pts.push([a, z + up], [a + 1.3, z + up]); } add(ribbon(pts, 0.34, 0, 0.035), M.gold, 0, 0, 0, scene, false); }
 
-  /* U4 toktop: a year of days as an LED matrix */
+  /* U5 toktop: a year of days as an LED matrix */
   filmed('toktop', 11.4, 6.67, 'toktop');
   const heat = (() => {
     const W = 20, H = 6, m = new THREE.InstancedMesh(box(0.2, 0.12, 0.2), new THREE.MeshBasicMaterial({ toneMapped: false }), W * H), o = new THREE.Object3D(), [x, z] = P.toktop;
@@ -316,7 +330,7 @@ function start() {
     return (p, now) => { for (let i = 0; i < W * H; i++) m.setColorAt(i, c.copy(off).lerp(on, p * W * 1.1 > i % W ? v[i] * (0.8 + 0.2 * Math.sin(now * 2 + i)) : 0)); m.instanceColor.needsUpdate = true; };
   })(); heat(0, 0);
 
-  /* U5 8th: a record on a motor */
+  /* U6 8th: a record on a motor */
   filmed('8th', 11.4, 6.65, '8th');
   const disc = new THREE.Group();
   {
@@ -331,7 +345,7 @@ function start() {
     add(new THREE.CylinderGeometry(0.1, 0.1, 0.35, 12), M.steel, 0, 0.12, 0, disc);
   }
 
-  /* U6 stickers: a chat screen and the stickers it made, stuck on the board */
+  /* U7 stickers: a chat screen and the stickers it made, stuck on the board */
   filmed('stickers', 4.9, 8.3, 'wts-createstickers');
   {
     const [x, z] = P.stickers;
@@ -347,7 +361,7 @@ function start() {
     stick('mug', 5.3, 3.2, 3.4, -0.2); stick('plant', -5.2, 2.6, 3.8, 0.2); stick('sun', 5.2, -1, 3.2, 0.25);
   }
 
-  /* U7 Flashpad: a memory chip and a start-up timer */
+  /* U8 Flashpad: a memory chip and a start-up timer */
   filmed('flashpad', 11.4, 6.6, 'Flashpad');
   const timer = (() => {
     const [x, z] = P.flashpad;
@@ -385,7 +399,7 @@ function start() {
   wire('port', ...[-1, 1].map((s) => [[s * 5.4, 4], [s * 5.4, 2.8], [s * 4.7, 2.1], [s * 3, 2.1]]));
 
   // From far away every module carries its name.
-  const tags = Object.entries({ talkable: 'Talkable', openlive: 'openlive', toktop: 'toktop', '8th': '8th', stickers: 'wts-createstickers', flashpad: 'Flashpad', port: es ? 'Tu módulo' : 'Your module' }).map(([k, name]) => {
+  const tags = Object.entries({ mittens: 'MittensAI', talkable: 'Talkable', openlive: 'openlive', toktop: 'toktop', '8th': '8th', stickers: 'wts-createstickers', flashpad: 'Flashpad', port: es ? 'Tu módulo' : 'Your module' }).map(([k, name]) => {
     const c = document.createElement('canvas'), g = c.getContext('2d'), font = '650 76px Saira'; g.font = font; c.width = Math.ceil(g.measureText(name).width) + 72; c.height = 120; const free = k === 'port';
     g.font = font; g.fillStyle = free ? '#edbd5f' : '#041c14'; g.beginPath(); g.roundRect(0, 0, c.width, 120, 30); g.fill(); g.fillStyle = free ? '#10241b' : '#f4f7f2'; g.textBaseline = 'middle'; g.textAlign = 'center'; g.fillText(name, c.width / 2, 65);
     const m = new THREE.SpriteMaterial({ map: tex(new THREE.CanvasTexture(c)), transparent: true, opacity: 0, depthTest: false, depthWrite: false, fog: false, toneMapped: false }), s = new THREE.Sprite(m); s.scale.set((3.5 * c.width) / 120, 3.5, 1); s.position.set(P[k][0], 10.5, P[k][1]); s.renderOrder = 9; scene.add(s); return s;
@@ -400,10 +414,12 @@ function start() {
   const mod = (k, w, h, dx, el) => ({ at: [P[k][0], 2.6, P[k][1] + 1.6], w, h, dir: [dx, el, 1], len: lenAt[k] });
   const stops = {
     hero: { at: [0.4, 0.4, 0.4], w: 19, h: 17, dir: [-0.42, 0.95, 0.9], len: 0 },
-    talkable: mod('talkable', 15.5, 12, 0.24, 0.8), openlive: mod('openlive', 15.5, 12, -0.22, 0.84), toktop: mod('toktop', 15.5, 12, 0.2, 0.78),
+    mittens: mod('mittens', 15.5, 12, 0.22, 0.8), talkable: mod('talkable', 15.5, 12, -0.24, 0.8), openlive: mod('openlive', 15.5, 12, 0.22, 0.84), toktop: mod('toktop', 15.5, 12, -0.2, 0.78),
     '8th': mod('8th', 15.5, 12, -0.24, 0.82), stickers: mod('stickers', 16, 13, 0.2, 0.8), flashpad: mod('flashpad', 15.5, 12, -0.2, 0.82),
-    // The profile: the whole board, then the chip behind it all, then the way to the free place.
-    profile: { at: [32, 1, 11.5], w: 84, h: 46, dir: [-0.16, 1.15, 0.8], len: lenAt.flashpad },
+    // The profile: the whole board, half of it, the panel that counts tokens, then the chip behind it all, then the way to the free place.
+    profile: { at: [43.5, 1, 11.5], w: 114, h: 54, dir: [-0.16, 1.15, 0.8], len: lenAt.flashpad },
+    experience: { at: [62, 1, 11], w: 50, h: 34, dir: [0.3, 0.95, 0.85], len: lenAt.flashpad },
+    ai: { ...mod('toktop', 15.5, 12, 0.24, 0.8), len: lenAt.flashpad },
     skills: { at: [-1.4, 0.5, 1.5], w: 21, h: 19, dir: [0.34, 1.1, 0.8], len: lenAt.flashpad },
     terms: { at: [9, 1, 17], w: 34, h: 24, dir: [0.42, 0.8, 0.9], len: lenAt.flashpad },
     end: { at: [0.3, 2.6, 23.4], w: 18, h: 14.6, dir: [0.22, 0.72, 1], len: busTotal + 6 },
@@ -451,8 +467,8 @@ function start() {
   cv.addEventListener('click', (e) => { const id = pick(e); if (id === 'end' && cur === 'end') $('.mail a').click(); else if (id && id === cur && screens[id]) $(`[data-video="${id}"]`).click(); });
 
   function setCurrent(k) {
-    if (k === cur) return; cur = k;
-    for (const id in screens) { if (id === k && !calm) screens[id].play().catch(() => {}); else screens[id].pause(); }
+    if (k === cur) return; cur = k; const on = k === 'ai' ? 'toktop' : k; // the same panel appears twice
+    for (const id in screens) { if (id === on && !calm) screens[id].play().catch(() => {}); else screens[id].pause(); }
     const next = screens[ids[ids.indexOf(k) + 1]]; if (next && !calm) next.preload = 'auto';
     bootT = 0;
     rail.forEach((x) => { const on = x.dataset.rail === (k === 'skills' || k === 'terms' ? 'profile' : k); x.classList.toggle('now', on); if (on) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
@@ -493,7 +509,7 @@ function start() {
     const i = Math.min(ids.length - 1, Math.floor(pos)), f = pos - i, a = ids[i], b = ids[Math.min(i + 1, ids.length - 1)];
     pose(a, v1, dir); const d1 = dir.clone(); pose(b, v2, dir);
     look.copy(v1).lerp(v2, f); dir.lerpVectors(d1, dir, f);
-    const travel = Math.sin(Math.PI * f); if (a !== 'profile' && b !== 'profile') dir.multiplyScalar(1 + travel * 0.3);
+    const travel = Math.sin(Math.PI * f); if (a !== 'profile' && b !== 'profile') dir.multiplyScalar(1 + travel * (0.3 + Math.max(0, v1.distanceTo(v2) - 30) / 60)); // longer trips fly higher
     if (hop) {
       pose(ids[hop.to], v1, dir); look.copy(hop.look).lerp(v1, hopK); dir.lerpVectors(hop.dir, dir, hopK);
       const up = Math.sin(Math.PI * hopK); dir.multiplyScalar(1 + up * hop.lift); dir.y *= 1 + up * 0.25;
@@ -510,17 +526,19 @@ function start() {
     if (wideShot > 24) sun.position.copy(look).add(v2.set(-32, 64, 19));
 
     if (!hop || hop.t > 0.5) setCurrent(ids[hop ? hop.to : Math.round(pos)]);
-    if (tint[cur]) { const [sx, sz] = P[cur]; spill.position.set(sx, 6.5, sz + 4.6); spill.color.setHex(tint[cur]); spill.intensity = 9 * Math.max(0, 1 - Math.abs(pos - ids.indexOf(cur)) * 2.4); } else spill.intensity = 0;
+    const lamp = cur === 'ai' ? 'toktop' : cur;
+    if (tint[lamp]) { const [sx, sz] = P[lamp]; spill.position.set(sx, 6.5, sz + 4.6); spill.color.setHex(tint[lamp]); spill.intensity = 9 * Math.max(0, 1 - Math.abs(pos - ids.indexOf(cur)) * 2.4); } else spill.intensity = 0;
     const T = calm ? 0 : now / 1000; sig.uTime.value = T;
     const L = hop ? hop.len + (stops[ids[hop.to]].len - hop.len) * hopK : stops[a].len + (stops[b].len - stops[a].len) * f; sig.uHead.value = L;
     bootT += dt;
     ids.forEach((k, n) => { if (power[k]) { const lit = calm ? (pos >= n - 0.4 ? 1 : 0.12) : Math.max(0.012, Math.min(1, (pos - (n - 0.42)) * 3.4)); power[k](lit); } });
     const near = (k, m = 0.6) => Math.max(0, 1 - Math.abs(pos - ids.indexOf(k)) / m), past = (k) => Math.max(0, Math.min(1, (pos - ids.indexOf(k) + 0.4) * 2.5));
     for (const [k, g] of movers) g.position.y = 0.7 + (calm ? 0 : Math.sin(T * 1.1) * 0.05 * near(k));
+    if (near('mittens')) keys(calm ? 0 : screens.mittens.currentTime);
     if (near('talkable') && !calm) talk.draw(dt, T); else if (calm && talk.held !== talk.was) { talk.draw(0.1, 0); talk.was = talk.held; }
     if (calm && talk.held) talk.draw(dt, 0.2);
     lamps.forEach((l, n) => l(past('openlive') * (0.62 + 0.38 * Math.sin(T * 2.4 + n * 2))));
-    if (near('toktop', 1)) heat(past('toktop'), T);
+    if (near('toktop', 1) || cur === 'ai') heat(past('toktop'), T);
     disc.rotation.y -= calm ? 0 : dt * 3.4 * past('8th');
     if (cur === 'flashpad') timer(calm ? 0.4 : Math.min(0.4, (bootT % 5) * 0.4)); 
     portGlow.forEach((l) => l(past('end') * (0.6 + 0.4 * Math.sin(T * 3))));
