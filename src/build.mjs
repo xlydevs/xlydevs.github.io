@@ -8,7 +8,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 function page(lang) {
   const t = (v) => esc(typeof v === 'string' ? v : v[lang]);
   const r = lang === 'en' ? '' : '../';
-  const cv = `${r}assets/Carlos_Garcia_Santacruz_CV.pdf`;
+  const cv = `${r}assets/Carlos_Garcia_Santacruz_CV${lang === 'es' ? '_ES' : ''}.pdf`;
   const mail = 'mailto:xlydevs@gmail.com';
 
   const why = (list) => `<ul class="why">${list.map(([h, d]) => `<li><strong>${t(h)}</strong> ${t(d)}</li>`).join('')}</ul>`;

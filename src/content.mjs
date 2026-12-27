@@ -160,7 +160,7 @@ export const sheet = {
         'Los presupuestos de un cliente no estaban a la altura de su catálogo. Desarrollé un configurador en JavaScript que convierte una selección de productos en un PDF a medida de varias páginas, con dibujos técnicos, y lo entregué listo para conectarlo a su CRM.') },
   ],
   ai: {
-    h: L('Almost two years building with coding agents', 'Casi dos años programando con agentes de IA'),
+    h: L('Building with AI coding agents since 2025', 'Programando con agentes de IA desde 2025'),
     fig: [L('9.6 B+', '+9.600 M'), L('tokens processed with agents in the last six months. Measured with toktop; 97% came from cache.', 'de tokens procesados con agentes en los últimos seis meses. Medidos con toktop; el 97 % salió de la caché.')],
     p: L('I work with Claude Code every day, and with other harnesses such as Codex, opencode, DSH and Pi. I use them as an engineering tool: I decide the design, they speed up the work, and I check the result.',
       'Trabajo a diario con Claude Code y con otros harnesses como Codex, opencode, DSH y Pi. Los uso como una herramienta de ingeniería: yo decido el diseño, ellos aceleran el trabajo y yo compruebo el resultado.'),
