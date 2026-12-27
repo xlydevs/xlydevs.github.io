@@ -11,24 +11,26 @@ function page(lang) {
   const cv = `${r}assets/Carlos_Garcia_Santacruz_CV.pdf`;
   const mail = 'mailto:xlydevs@gmail.com';
 
+  const why = (list) => `<ul class="why">${list.map(([h, d]) => `<li><strong>${t(h)}</strong> ${t(d)}</li>`).join('')}</ul>`;
+  const stack = (list) => `<ul class="stack">${list.map((s) => `<li>${t(s)}</li>`).join('')}</ul>`;
   const project = (p) => `
   <section class="stop" id="${p.id}" data-stop="${p.id}">
     <article class="panel">
       <p class="name"><strong>${t(p.name)}</strong> <span>${t(p.kind)}</span></p>
       <h2>${t(p.line)}</h2>
-      <p>${t(p.pitch)}</p>
+      <p><strong class="tag">${t(ui.problem)}</strong> ${t(p.problem)}</p>
+      <p><strong class="tag">${t(ui.answer)}</strong> ${t(p.answer)}</p>
       ${p.video ? `<img class="flat" src="${r}assets/media/${p.id}.webp" width="${p.video[0]}" height="${p.video[1]}" loading="lazy" alt="${t(p.name)}">` : ''}
-      <p class="fig"><b>${t(p.fig[0])}</b> <span>${t(p.fig[1])}</span></p>
-      <ul class="why">${p.why.map(([h, d]) => `<li><strong>${t(h)}</strong> ${t(d)}</li>`).join('')}</ul>
+      ${why(p.why)}
       <p class="how"><strong>${t(ui.how)}.</strong> ${t(p.how)}</p>
-      <ul class="stack">${p.stack.map((s) => `<li>${t(s)}</li>`).join('')}</ul>
+      ${stack(p.stack)}
       <div class="acts">
         ${p.video ? `<button class="btn main" type="button" data-video="${p.id}" data-name="${t(p.name)}">${t(ui.demo)}</button>`
     : `<button class="btn main" type="button" id="hold">${t(ui.hold)}</button>`}
-        <a class="btn" href="${p.get[0]}">${t(p.get[1])}</a>
-        <a class="btn" href="https://github.com/xlydevs/${p.repo || p.id}">${t(ui.code)}</a>
+        ${p.get ? `<a class="btn" href="${p.get[0]}">${t(p.get[1])}</a>
+        <a class="btn" href="https://github.com/xlydevs/${p.repo || p.id}">${t(ui.code)}</a>` : ''}
       </div>
-      ${p.video ? '' : `<p class="note">${t(ui.holdNote)}</p>`}
+      ${p.note ? `<p class="note">${t(p.note)}</p>` : ''}
     </article>
   </section>`;
 
@@ -39,8 +41,8 @@ function page(lang) {
   }).join('');
 
   const ld = { '@context': 'https://schema.org', '@type': 'Person', name: 'Carlos García Santacruz', alternateName: 'xlydevs', url: SITE,
-    email: 'xlydevs@gmail.com', jobTitle: 'Junior software engineer', sameAs: ['https://github.com/xlydevs'], knowsLanguage: ['es', 'en'],
-    knowsAbout: sheet.langs };
+    email: 'xlydevs@gmail.com', jobTitle: 'Software engineer', sameAs: ['https://github.com/xlydevs'], knowsLanguage: ['es', 'en'],
+    knowsAbout: ['Applied AI', 'AI agents', ...sheet.langs] };
 
   return `<!doctype html>
 <html lang="${lang}">
@@ -66,19 +68,20 @@ function page(lang) {
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
 <body data-root="${r}">
-<a class="skip" href="#talkable">${t(ui.skip)}</a>
+<a class="skip" href="#${projects[0].id}">${t(ui.skip)}</a>
 <canvas id="board" aria-hidden="true"></canvas>
 <div class="scrim" aria-hidden="true"></div>
 <header class="top">
   <a class="brand" href="#top">xlydevs</a>
   <nav>
-    <a href="#talkable">${t(ui.work)}</a>
-    <a href="#profile">${t(ui.sheet)}</a>
+    <a href="#${projects[0].id}">${t(ui.work)}</a>
+    <a class="opt" href="#profile">${t(ui.sheet)}</a>
+    <a href="#experience">${t(ui.exp)}</a>
     <a href="#contact">${t(ui.contact)}</a>
     <a href="${lang === 'en' ? 'es/' : '../'}" lang="${lang === 'en' ? 'es' : 'en'}" hreflang="${lang === 'en' ? 'es' : 'en'}">${t(ui.other)}</a>
   </nav>
 </header>
-<nav class="rail" aria-label="${t(ui.work)}">${projects.map((p) => `<a href="#${p.id}" data-rail="${p.id}"><span>${t(p.name)}</span></a>`).join('')}<a href="#profile" data-rail="profile"><span>${t(ui.sheet)}</span></a><a href="#contact" data-rail="end"><span>${t(ui.contact)}</span></a></nav>
+<nav class="rail" aria-label="${t(ui.work)}">${projects.map((p) => `<a href="#${p.id}" data-rail="${p.id}"><span>${t(p.name)}</span></a>`).join('')}<a href="#profile" data-rail="profile"><span>${t(ui.sheet)}</span></a><a href="#experience" data-rail="experience"><span>${t(ui.exp)}</span></a><a href="#ai" data-rail="ai"><span>${t(ui.ai)}</span></a><a href="#contact" data-rail="end"><span>${t(ui.contact)}</span></a></nav>
 <main>
   <section class="stop hero" id="top" data-stop="hero">
     <div class="panel">
@@ -86,7 +89,7 @@ function page(lang) {
       <p class="line">${t(ui.hero)}</p>
       <p>${t(ui.heroSub)}</p>
       <div class="acts">
-        <a class="btn main" href="#talkable">${t(ui.see)}</a>
+        <a class="btn main" href="#${projects[0].id}">${t(ui.see)}</a>
         <a class="btn" href="${cv}">${t(ui.cv)}</a>
         <a class="btn" href="${mail}">${t(ui.mail)}</a>
       </div>
@@ -98,8 +101,26 @@ ${projects.map(project).join('\n')}
     <div class="panel">
       <h2>${t(sheet.sub)}</h2>
       <p>${t(sheet.about)}</p>
-      <div><h3>${t(sheet.paidH)}: ${t(sheet.paidT)}</h3><p class="soft">${t(sheet.paid)}</p></div>
+      ${why(sheet.areas)}
       <div class="acts"><a class="btn main" href="${cv}">${t(ui.cv)}</a><a class="btn" href="https://github.com/xlydevs">GitHub</a></div>
+    </div>
+  </section>
+
+  <section class="stop" id="experience" data-stop="experience">
+    <div class="panel">
+      <h2>${t(ui.exp)}</h2>
+      ${sheet.jobs.map((j) => `<article class="job"><h3>${t(j.name)} <span>${t(j.what)}</span></h3><p>${t(j.text)}</p>${j.why ? why(j.why) : ''}${j.stack ? stack(j.stack) : ''}</article>`).join('')}
+    </div>
+  </section>
+
+  <section class="stop" id="ai" data-stop="ai">
+    <div class="panel">
+      <h2>${t(sheet.ai.h)}</h2>
+      <p class="fig"><b>${t(sheet.ai.fig[0])}</b> <span>${t(sheet.ai.fig[1])}</span></p>
+      <p>${t(sheet.ai.p)}</p>
+      ${why(sheet.ai.why)}
+      <p>${t(sheet.ai.end)}</p>
+      ${stack(sheet.ai.stack)}
     </div>
   </section>
 
