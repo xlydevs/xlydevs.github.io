@@ -26,7 +26,7 @@ a{color:inherit}
 .rail a:hover span,.rail a:focus-visible span{opacity:1;transform:none}
 .rail a.now::after,.rail a:hover::after{background:var(--gold);box-shadow:0 0 14px rgba(237,189,95,.8)}
 .no3d .rail{display:none}
-@media(max-width:1100px),(max-aspect-ratio:1/1){.rail{display:none}}
+@media(max-width:1100px){.rail{display:none}}
 
 main{position:relative;pointer-events:none}
 .panel{pointer-events:auto}
@@ -80,16 +80,29 @@ dialog video{display:block;max-width:100%;max-height:calc(94vh - 80px);margin:au
 .no3d .scrim,.no3d #board{display:none}.no3d .flat{display:block}.no3d .stop{min-height:0;padding-block:24px}
 .no3d .panel{position:static;min-height:0;width:min(100%,760px);margin:auto}.no3d #hold,.no3d .note{display:none}
 
-@media(max-width:860px),(max-aspect-ratio:1/1){
- body:not(.no3d) .scrim{background:linear-gradient(180deg,rgba(4,28,20,.8) 0,rgba(4,28,20,0) 14%,rgba(4,28,20,0) 40%,rgba(4,28,20,.75) 100%)}
- .stop,.hero,.end{min-height:0;padding:0}
- body:not(.no3d) .stop{padding-top:54svh}
- .panel{position:static;width:auto;min-height:0;padding:28px clamp(16px,5vw,48px) 36px;background:var(--mask);justify-content:start}
- body:not(.no3d) .stop:not(.end) + .stop{margin-top:0}
-}
-@media(max-width:860px) and (min-aspect-ratio:1/1){body:not(.no3d) .stop{padding-top:80vh}}
 .no3d .top{background:var(--mask)}
-@media(max-width:860px),(max-aspect-ratio:1/1){.top{background:var(--mask);padding-block:5px}}
+/* Small screens: the board keeps the lower part and the text scrolls above it. Lying down, right and left. */
+@media(max-width:860px),(max-aspect-ratio:1/1),(max-height:560px){
+ html{scroll-padding-top:50px}
+ .top{background:var(--mask);padding-block:3px}.rail{display:none}
+ .stop,.hero,.end{min-height:0;padding:0}
+ .panel{position:static;width:auto;min-height:0;padding:22px clamp(16px,5vw,48px) 44px;justify-content:start}
+ body:not(.no3d) .panel{min-height:calc(58svh - 50px)}
+ body:not(.no3d) main{padding:50px 0 42svh}
+ #board{inset:auto 0 0;height:42svh;z-index:2;opacity:1;background:var(--mask)}
+ .scrim{z-index:3;inset:auto 0 calc(42svh - 26px);height:60px;background:linear-gradient(180deg,rgba(6,40,29,0),var(--mask) 43%,rgba(6,40,29,0))}
+}
+@media(max-width:860px) and (min-aspect-ratio:1/1),(max-height:560px) and (min-aspect-ratio:1/1){
+ body:not(.no3d) main{padding:50px 48vw 0 0}
+ body:not(.no3d) .panel{min-height:calc(100svh - 50px)}
+ #board{inset:0 0 0 auto;width:48vw;height:100svh}
+ .scrim{inset:0 calc(48vw - 40px) 0 auto;width:40px;height:auto;background:linear-gradient(90deg,var(--mask),rgba(6,40,29,0))}
+}
+@media(max-width:480px) and (max-aspect-ratio:1/1){
+ body{font-size:16px;line-height:1.45}.panel.panel{gap:12px;padding-top:14px}
+ h1{font-size:42px}.panel h2{font-size:34px}.line{font-size:19px}.fig{padding:7px 0}.fig b{font-size:42px}.fig span{font-size:16px}
+ .acts{gap:8px}.btn{font-size:15px;min-height:44px;padding:0 13px}
+}
 @media(max-width:480px){.brand{font-size:19px}.top nav{gap:13px;font-size:15px}.pinout{height:320px;grid-template-columns:auto minmax(34px,1fr) auto;font-size:15px}.pinout li::before,.pinout li::after{width:10px}.in li::after{margin-left:7px}.out li::before{margin-right:7px}th{width:32%}}
-@media(min-width:861px) and (max-height:820px){.panel{gap:10px;padding-top:58px;padding-bottom:14px}.panel h2{font-size:clamp(34px,3.5vw,48px)}.panel p:not(.line):not(.name):not(.fig),.why{font-size:15.5px;line-height:1.4}.why{gap:4px}.how.how{font-size:14.5px!important}.fig{padding:6px 0}.fig b{flex:none;font-size:46px}.fig span{font-size:16px}.line{font-size:20px}.acts .btn{min-height:42px}}
+@media(min-width:861px) and (min-height:561px) and (max-height:820px){.panel{gap:10px;padding-top:58px;padding-bottom:14px}.panel h2{font-size:clamp(34px,3.5vw,48px)}.panel p:not(.line):not(.name):not(.fig),.why{font-size:15.5px;line-height:1.4}.why{gap:4px}.how.how{font-size:14.5px!important}.fig{padding:6px 0}.fig b{flex:none;font-size:46px}.fig span{font-size:16px}.line{font-size:20px}.acts .btn{min-height:42px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

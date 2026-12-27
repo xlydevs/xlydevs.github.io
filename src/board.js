@@ -409,13 +409,15 @@ function start() {
     end: { at: [0.3, 2.6, 23.4], w: 18, h: 14.6, dir: [0.22, 0.72, 1], len: busTotal + 6 },
   };
   const ids = Object.keys(stops), secs = ids.map((k) => document.querySelector(`[data-stop="${k}"]`));
+  // On small screens the board stays in its own half and the text scrolls through the other (same query in site.css).
+  const small = matchMedia('(max-width:860px),(max-aspect-ratio:1/1),(max-height:560px)');
   let W = 0, H = 0, wide = true, marks = [], dpr = Math.min(devicePixelRatio, innerWidth < 860 ? 1.6 : 2), dirty = true;
   function size() {
-    const w = innerWidth, h = $('#board').clientHeight; if (w === W && Math.abs(h - H) < 2 && !dirty) return;
-    W = w; H = h; wide = w > 860 && w > innerHeight; renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); cam.aspect = W / H; dirty = true; measure();
+    const w = $('#board').clientWidth, h = $('#board').clientHeight; if (w === W && Math.abs(h - H) < 2 && !dirty) return;
+    W = w; H = h; wide = !small.matches; renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); cam.aspect = W / H; dirty = true; measure();
   }
   function measure() {
-    marks = secs.map((s) => { const r = s.getBoundingClientRect(), top = r.top + scrollY; return wide ? [top + (r.height - innerHeight) * 0.12, top + r.height - innerHeight] : [top - innerHeight * 0.12, top + r.height - innerHeight * 0.75]; });
+    marks = secs.map((s) => { const r = s.getBoundingClientRect(), top = r.top + scrollY; return wide ? [top + (r.height - innerHeight) * 0.12, top + r.height - innerHeight] : [top - innerHeight * 0.15, top + r.height - innerHeight * 0.5]; });
   }
   const ease = (t) => t * t * t * (t * (6 * t - 15) + 10);
   // Scroll position as a number between stops: 2 = third stop, 2.5 = halfway to the fourth.
@@ -427,11 +429,12 @@ function start() {
   const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), dir = new THREE.Vector3(), look = new THREE.Vector3();
   function pose(k, outAt, outDir) {
     const s = stops[k], end = k === 'profile';
-    // Free area of the screen for the picture: right part on wide screens, top part on narrow ones.
-    const fx = wide ? 0.55 : 0.98, fy = wide ? (end ? 0.95 : 0.84) : 0.46;
+    // Free area for the picture: the right part on wide screens, the whole canvas on small ones.
+    const fx = wide ? 0.55 : 0.97, fy = wide ? (end ? 0.95 : 0.84) : 0.94;
     const tan = Math.tan((cam.fov * Math.PI) / 360) * 2;
-    const d = Math.max(s.h / (tan * fy), s.w / (tan * cam.aspect * fx)) * (end ? 1.02 : 1.08);
-    outAt.set(...s.at); outDir.set(...s.dir).normalize().multiplyScalar(d);
+    const d = Math.max(s.h / (tan * fy), (s.w + (wide ? 0 : 1)) / (tan * cam.aspect * fx)) * (end ? 1.02 : 1.08);
+    outAt.set(...s.at); if (!wide && P[k === 'end' ? 'port' : k] && k !== 'hero') outAt.z += 1.1; // keeps the printed name in the picture
+    outDir.set(...s.dir).normalize().multiplyScalar(d);
   }
   let pos = 0, px = 0, py = 0, mx = 0, my = 0, clock = performance.now(), slow = 0, bootT = 0, cur = '', born = 0;
   const panels = secs.map((x) => x.querySelector('.panel')), rail = [...document.querySelectorAll('[data-rail]')];
@@ -440,7 +443,7 @@ function start() {
   size(); pos = where();
 
   const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
-  const pick = (e) => { mouse.set((e.clientX / W) * 2 - 1, -(e.clientY / H) * 2 + 1); ray.setFromCamera(mouse, cam); return ray.intersectObjects(hits, false)[0]?.object.userData.id; };
+  const pick = (e) => { const r = cv.getBoundingClientRect(); mouse.set(((e.clientX - r.left) / W) * 2 - 1, -((e.clientY - r.top) / H) * 2 + 1); ray.setFromCamera(mouse, cam); return ray.intersectObjects(hits, false)[0]?.object.userData.id; };
   const cv = $('#board');
   cv.addEventListener('pointermove', (e) => { const id = pick(e); cv.style.cursor = id && id === cur ? 'pointer' : ''; });
   cv.addEventListener('pointerdown', (e) => { if (cur === 'talkable' && pick(e) === 'talkable') talk.press(); });
@@ -463,7 +466,7 @@ function start() {
     const gap = v1.distanceTo(baseLook);
     hop = { to, scroll, t: 0, time: 1.25 + gap / 90, lift: Math.min(1.3, 0.35 + gap / 60), pos, len: sig.uHead.value, look: baseLook.clone(), dir: baseDir.clone(), panel: Math.round(pos) };
   }
-  const landing = (i) => (i === 0 ? 0 : wide ? marks[i][0] + 2 : secs[i].getBoundingClientRect().top + scrollY);
+  const landing = (i) => (i === 0 ? 0 : wide ? marks[i][0] + 2 : secs[i].getBoundingClientRect().top + scrollY - 50);
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]'); if (!a || calm || e.metaKey || e.ctrlKey || e.shiftKey) return;
     const i = secs.findIndex((x) => x.id === a.getAttribute('href').slice(1));
@@ -501,7 +504,7 @@ function start() {
     if (!calm) { px += (mx - px) * 0.05; py += (my - py) * 0.05; dir.applyAxisAngle(v2.set(0, 1, 0), -px * 0.07 + Math.sin(now / 4200) * 0.012); dir.y *= 1 - py * 0.05; }
     cam.position.copy(look).add(dir); cam.lookAt(look);
     const far = dir.length(); scene.fog.near = far * 1.25; scene.fog.far = far * 2.7 + 14;
-    if (wide) cam.setViewOffset(W, H, -W * 0.225, 0, W, H); else cam.setViewOffset(W, H, 0, H * (0.5 - 0.28), W, H);
+    if (wide) cam.setViewOffset(W, H, -W * 0.225, 0, W, H); else cam.clearViewOffset();
     sun.position.copy(look).add(v2.set(-15, 30, 9)); sun.target.position.copy(look); rim.position.copy(look).add(v2.set(14, 12, -26)); rim.target.position.copy(look);
     const wideShot = far > 80 ? 52 : 24; if (sun.shadow.camera.right !== wideShot) { Object.assign(sun.shadow.camera, { left: -wideShot, right: wideShot, top: wideShot, bottom: -wideShot, far: wideShot * 3.4 }); sun.shadow.camera.updateProjectionMatrix(); }
     if (wideShot > 24) sun.position.copy(look).add(v2.set(-32, 64, 19));
