@@ -417,7 +417,7 @@ function start() {
     W = w; H = h; wide = !small.matches; renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); cam.aspect = W / H; dirty = true; measure();
   }
   function measure() {
-    marks = secs.map((s) => { const r = s.getBoundingClientRect(), top = r.top + scrollY; return wide ? [top + (r.height - innerHeight) * 0.12, top + r.height - innerHeight] : [top - innerHeight * 0.15, top + r.height - innerHeight * 0.5]; });
+    marks = secs.map((s) => { const r = s.getBoundingClientRect(), top = r.top + scrollY; return wide ? [top + (r.height - innerHeight) * 0.12, top + r.height - innerHeight] : [top - innerHeight * 0.15, top + r.height - innerHeight * 0.4]; });
   }
   const ease = (t) => t * t * t * (t * (6 * t - 15) + 10);
   // Scroll position as a number between stops: 2 = third stop, 2.5 = halfway to the fourth.
@@ -432,7 +432,7 @@ function start() {
     // Free area for the picture: the right part on wide screens, the whole canvas on small ones.
     const fx = wide ? 0.55 : 0.97, fy = wide ? (end ? 0.95 : 0.84) : 0.94;
     const tan = Math.tan((cam.fov * Math.PI) / 360) * 2;
-    const d = Math.max(s.h / (tan * fy), (s.w + (wide ? 0 : 1)) / (tan * cam.aspect * fx)) * (end ? 1.02 : 1.08);
+    const d = Math.max((s.h + (wide ? 0 : 1.6)) / (tan * fy), (s.w + (wide ? 0 : 1)) / (tan * cam.aspect * fx)) * (end ? 1.02 : 1.08);
     outAt.set(...s.at); if (!wide && P[k === 'end' ? 'port' : k] && k !== 'hero') outAt.z += 1.1; // keeps the printed name in the picture
     outDir.set(...s.dir).normalize().multiplyScalar(d);
   }

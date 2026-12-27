@@ -87,10 +87,10 @@ dialog video{display:block;max-width:100%;max-height:calc(94vh - 80px);margin:au
  .top{background:var(--mask);padding-block:3px}.rail{display:none}
  .stop,.hero,.end{min-height:0;padding:0}
  .panel{position:static;width:auto;min-height:0;padding:22px clamp(16px,5vw,48px) 44px;justify-content:start}
- body:not(.no3d) .panel{min-height:calc(58svh - 50px)}
- body:not(.no3d) main{padding:50px 0 42svh}
- #board{inset:auto 0 0;height:42svh;z-index:2;opacity:1;background:var(--mask)}
- .scrim{z-index:3;inset:auto 0 calc(42svh - 26px);height:60px;background:linear-gradient(180deg,rgba(6,40,29,0),var(--mask) 43%,rgba(6,40,29,0))}
+ body:not(.no3d) .panel{min-height:calc(48svh - 50px)}
+ body:not(.no3d) main{padding:50px 0 52svh}
+ #board{inset:auto 0 0;height:52svh;z-index:2;opacity:1;background:var(--mask)}
+ .scrim{z-index:3;inset:auto 0 calc(52svh - 26px);height:60px;background:linear-gradient(180deg,rgba(6,40,29,0),var(--mask) 43%,rgba(6,40,29,0))}
 }
 @media(max-width:860px) and (min-aspect-ratio:1/1),(max-height:560px) and (min-aspect-ratio:1/1){
  body:not(.no3d) main{padding:50px 48vw 0 0}
