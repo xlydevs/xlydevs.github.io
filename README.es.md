@@ -20,6 +20,6 @@ python3 -m http.server
 
 Sin WebGL la página enseña imágenes fijas en lugar de la placa. Con el movimiento reducido activado, nada se mueve solo.
 
-Las demos usan datos inventados. La pantalla de Talkable es una simulación y la página nunca usa el micrófono.
+Las demos usan datos inventados. El vídeo de MittensAI es una recreación con la barra real de la app, la pantalla de Talkable es una simulación y la página nunca usa el micrófono.
 
 Tipografía: [Saira](https://github.com/Omnibus-Type/Saira), SIL Open Font License (`assets/fonts/OFL.txt`).

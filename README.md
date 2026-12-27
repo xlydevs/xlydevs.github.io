@@ -20,6 +20,6 @@ python3 -m http.server
 
 Without WebGL the page shows still pictures instead of the board. With reduced motion on, nothing moves by itself.
 
-The demos use made-up data. The Talkable screen is a simulation, and the page never uses the microphone.
+The demos use made-up data. The MittensAI film is a recreation that uses the app's real bar, the Talkable screen is a simulation, and the page never uses the microphone.
 
 Typeface: [Saira](https://github.com/Omnibus-Type/Saira), SIL Open Font License (`assets/fonts/OFL.txt`).
