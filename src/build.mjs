@@ -42,7 +42,7 @@ function page(lang) {
 
   const ld = { '@context': 'https://schema.org', '@type': 'Person', name: 'Carlos García Santacruz', alternateName: 'xlydevs', url: SITE,
     email: 'xlydevs@gmail.com', jobTitle: 'Software engineer', sameAs: ['https://github.com/xlydevs'], knowsLanguage: ['es', 'en'],
-    knowsAbout: ['Applied AI', 'AI agents', ...sheet.langs] };
+    knowsAbout: ['Applied AI', 'AI agents', 'Tool calling', 'RAG', 'Model Context Protocol', 'Real-time voice', 'On-device inference', ...sheet.langs] };
 
   return `<!doctype html>
 <html lang="${lang}">
@@ -81,7 +81,7 @@ function page(lang) {
     <a href="${lang === 'en' ? 'es/' : '../'}" lang="${lang === 'en' ? 'es' : 'en'}" hreflang="${lang === 'en' ? 'es' : 'en'}">${t(ui.other)}</a>
   </nav>
 </header>
-<nav class="rail" aria-label="${t(ui.work)}">${projects.map((p) => `<a href="#${p.id}" data-rail="${p.id}"><span>${t(p.name)}</span></a>`).join('')}<a href="#profile" data-rail="profile"><span>${t(ui.sheet)}</span></a><a href="#experience" data-rail="experience"><span>${t(ui.exp)}</span></a><a href="#ai" data-rail="ai"><span>${t(ui.ai)}</span></a><a href="#contact" data-rail="end"><span>${t(ui.contact)}</span></a></nav>
+<nav class="rail" aria-label="${t(ui.work)}">${projects.map((p) => `<a href="#${p.id}" data-rail="${p.id}"><span>${t(p.name)}</span></a>`).join('')}<a href="#profile" data-rail="profile"><span>${t(ui.sheet)}</span></a><a href="#experience" data-rail="experience"><span>${t(ui.exp)}</span></a><a href="#build" data-rail="build"><span>${t(ui.build)}</span></a><a href="#ai" data-rail="ai"><span>${t(ui.ai)}</span></a><a href="#contact" data-rail="end"><span>${t(ui.contact)}</span></a></nav>
 <main>
   <section class="stop hero" id="top" data-stop="hero">
     <div class="panel">
@@ -113,13 +113,20 @@ ${projects.map(project).join('\n')}
     </div>
   </section>
 
+  <section class="stop" id="build" data-stop="build">
+    <div class="panel">
+      <h2>${t(sheet.build.h)}</h2>
+      <p>${t(sheet.build.p)}</p>
+      ${why(sheet.build.why)}
+    </div>
+  </section>
+
   <section class="stop" id="ai" data-stop="ai">
     <div class="panel">
       <h2>${t(sheet.ai.h)}</h2>
       <p class="fig"><b>${t(sheet.ai.fig[0])}</b> <span>${t(sheet.ai.fig[1])}</span></p>
       <p>${t(sheet.ai.p)}</p>
       ${why(sheet.ai.why)}
-      <p>${t(sheet.ai.end)}</p>
       ${stack(sheet.ai.stack)}
     </div>
   </section>

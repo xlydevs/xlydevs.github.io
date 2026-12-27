@@ -416,9 +416,10 @@ function start() {
     hero: { at: [0.4, 0.4, 0.4], w: 19, h: 17, dir: [-0.42, 0.95, 0.9], len: 0 },
     mittens: mod('mittens', 15.5, 12, 0.22, 0.8), talkable: mod('talkable', 15.5, 12, -0.24, 0.8), openlive: mod('openlive', 15.5, 12, 0.22, 0.84), toktop: mod('toktop', 15.5, 12, -0.2, 0.78),
     '8th': mod('8th', 15.5, 12, -0.24, 0.82), stickers: mod('stickers', 16, 13, 0.2, 0.8), flashpad: mod('flashpad', 15.5, 12, -0.2, 0.82),
-    // The profile: the whole board, half of it, the panel that counts tokens, then the chip behind it all, then the way to the free place.
+    // The profile: the whole board, half of it, the two modules that run on AI, the panel that counts tokens, then the chip behind it all, then the way to the free place.
     profile: { at: [43.5, 1, 11.5], w: 114, h: 54, dir: [-0.16, 1.15, 0.8], len: lenAt.flashpad },
     experience: { at: [62, 1, 11], w: 50, h: 34, dir: [0.3, 0.95, 0.85], len: lenAt.flashpad },
+    build: { at: [30.4, 1, -3.4], w: 35, h: 17, dir: [0.1, 0.66, 1], len: lenAt.flashpad },
     ai: { ...mod('toktop', 15.5, 12, 0.24, 0.8), len: lenAt.flashpad },
     skills: { at: [-1.4, 0.5, 1.5], w: 21, h: 19, dir: [0.34, 1.1, 0.8], len: lenAt.flashpad },
     terms: { at: [9, 1, 17], w: 34, h: 24, dir: [0.42, 0.8, 0.9], len: lenAt.flashpad },
@@ -466,8 +467,9 @@ function start() {
   addEventListener('pointerup', () => { if (!$('#hold').classList.contains('on')) talk.release(); });
   cv.addEventListener('click', (e) => { const id = pick(e); if (id === 'end' && cur === 'end') $('.mail a').click(); else if (id && id === cur && screens[id]) $(`[data-video="${id}"]`).click(); });
 
+  const again = { ai: 'toktop', build: 'mittens' }; // panels that appear a second time
   function setCurrent(k) {
-    if (k === cur) return; cur = k; const on = k === 'ai' ? 'toktop' : k; // the same panel appears twice
+    if (k === cur) return; cur = k; const on = again[k] || k;
     for (const id in screens) { if (id === on && !calm) screens[id].play().catch(() => {}); else screens[id].pause(); }
     const next = screens[ids[ids.indexOf(k) + 1]]; if (next && !calm) next.preload = 'auto';
     bootT = 0;
@@ -526,7 +528,7 @@ function start() {
     if (wideShot > 24) sun.position.copy(look).add(v2.set(-32, 64, 19));
 
     if (!hop || hop.t > 0.5) setCurrent(ids[hop ? hop.to : Math.round(pos)]);
-    const lamp = cur === 'ai' ? 'toktop' : cur;
+    const lamp = again[cur] || cur;
     if (tint[lamp]) { const [sx, sz] = P[lamp]; spill.position.set(sx, 6.5, sz + 4.6); spill.color.setHex(tint[lamp]); spill.intensity = 9 * Math.max(0, 1 - Math.abs(pos - ids.indexOf(cur)) * 2.4); } else spill.intensity = 0;
     const T = calm ? 0 : now / 1000; sig.uTime.value = T;
     const L = hop ? hop.len + (stops[ids[hop.to]].len - hop.len) * hopK : stops[a].len + (stops[b].len - stops[a].len) * f; sig.uHead.value = L;
@@ -534,7 +536,7 @@ function start() {
     ids.forEach((k, n) => { if (power[k]) { const lit = calm ? (pos >= n - 0.4 ? 1 : 0.12) : Math.max(0.012, Math.min(1, (pos - (n - 0.42)) * 3.4)); power[k](lit); } });
     const near = (k, m = 0.6) => Math.max(0, 1 - Math.abs(pos - ids.indexOf(k)) / m), past = (k) => Math.max(0, Math.min(1, (pos - ids.indexOf(k) + 0.4) * 2.5));
     for (const [k, g] of movers) g.position.y = 0.7 + (calm ? 0 : Math.sin(T * 1.1) * 0.05 * near(k));
-    if (near('mittens')) keys(calm ? 0 : screens.mittens.currentTime);
+    if (near('mittens') || cur === 'build') keys(calm ? 0 : screens.mittens.currentTime);
     if (near('talkable') && !calm) talk.draw(dt, T); else if (calm && talk.held !== talk.was) { talk.draw(0.1, 0); talk.was = talk.held; }
     if (calm && talk.held) talk.draw(dt, 0.2);
     lamps.forEach((l, n) => l(past('openlive') * (0.62 + 0.38 * Math.sin(T * 2.4 + n * 2))));

@@ -19,7 +19,7 @@
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Carlos García Santacruz","alternateName":"xlydevs","url":"https://xlydevs.github.io/","email":"xlydevs@gmail.com","jobTitle":"Software engineer","sameAs":["https://github.com/xlydevs"],"knowsLanguage":["es","en"],"knowsAbout":["Applied AI","AI agents","Python","Swift","Rust","JavaScript","Kotlin","TypeScript"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Carlos García Santacruz","alternateName":"xlydevs","url":"https://xlydevs.github.io/","email":"xlydevs@gmail.com","jobTitle":"Software engineer","sameAs":["https://github.com/xlydevs"],"knowsLanguage":["es","en"],"knowsAbout":["Applied AI","AI agents","Tool calling","RAG","Model Context Protocol","Real-time voice","On-device inference","Python","Swift","Rust","JavaScript","Kotlin","TypeScript"]}</script>
 </head>
 <body data-root="">
 <a class="skip" href="#mittens">Skip to content</a>
@@ -35,7 +35,7 @@
     <a href="es/" lang="es" hreflang="es">Español</a>
   </nav>
 </header>
-<nav class="rail" aria-label="Work"><a href="#mittens" data-rail="mittens"><span>MittensAI</span></a><a href="#talkable" data-rail="talkable"><span>Talkable</span></a><a href="#openlive" data-rail="openlive"><span>openlive</span></a><a href="#toktop" data-rail="toktop"><span>toktop</span></a><a href="#8th" data-rail="8th"><span>8th</span></a><a href="#stickers" data-rail="stickers"><span>wts-createstickers</span></a><a href="#flashpad" data-rail="flashpad"><span>Flashpad</span></a><a href="#profile" data-rail="profile"><span>Profile</span></a><a href="#experience" data-rail="experience"><span>Experience</span></a><a href="#ai" data-rail="ai"><span>Working with AI</span></a><a href="#contact" data-rail="end"><span>Contact</span></a></nav>
+<nav class="rail" aria-label="Work"><a href="#mittens" data-rail="mittens"><span>MittensAI</span></a><a href="#talkable" data-rail="talkable"><span>Talkable</span></a><a href="#openlive" data-rail="openlive"><span>openlive</span></a><a href="#toktop" data-rail="toktop"><span>toktop</span></a><a href="#8th" data-rail="8th"><span>8th</span></a><a href="#stickers" data-rail="stickers"><span>wts-createstickers</span></a><a href="#flashpad" data-rail="flashpad"><span>Flashpad</span></a><a href="#profile" data-rail="profile"><span>Profile</span></a><a href="#experience" data-rail="experience"><span>Experience</span></a><a href="#build" data-rail="build"><span>AI engineering</span></a><a href="#ai" data-rail="ai"><span>Working with AI</span></a><a href="#contact" data-rail="end"><span>Contact</span></a></nav>
 <main>
   <section class="stop hero" id="top" data-stop="hero">
     <div class="panel">
@@ -186,7 +186,7 @@
     <div class="panel">
       <h2>Software engineer in applied AI and developer tools</h2>
       <p>I take products from the problem to the release: architecture, code, tests, installers, documentation and continuous integration. I choose the language that suits each platform and I care about what happens after the demo: latency, privacy, cost and failures.</p>
-      <ul class="why"><li><strong>Applied AI.</strong> Agents that use tools, voice in real time, models running on the device, and model choice by cost and quality.</li><li><strong>Native software.</strong> Rust, Swift and Kotlin: accessibility APIs, audio, global shortcuts, background services.</li><li><strong>Backend.</strong> Multi-tenant APIs in Python, PostgreSQL, Redis queues, OAuth, webhooks and usage billing.</li><li><strong>Delivery.</strong> Automated tests, continuous integration, Docker, PyPI and installers for three operating systems.</li></ul>
+      <ul class="why"><li><strong>Applied AI.</strong> Agent loops, tool calling, RAG, MCP, real-time voice, quantised models on the device and evals.</li><li><strong>Native software.</strong> Rust, Swift and Kotlin: accessibility APIs, audio, global shortcuts, background services.</li><li><strong>Backend.</strong> Multi-tenant APIs in Python, PostgreSQL, Redis queues, OAuth, webhooks and usage billing.</li><li><strong>Delivery.</strong> Automated tests, continuous integration, Docker, PyPI and installers for three operating systems.</li></ul>
       <div class="acts"><a class="btn main" href="assets/Carlos_Garcia_Santacruz_CV.pdf">Download CV</a><a class="btn" href="https://github.com/xlydevs">GitHub</a></div>
     </div>
   </section>
@@ -198,13 +198,20 @@
     </div>
   </section>
 
+  <section class="stop" id="build" data-stop="build">
+    <div class="panel">
+      <h2>AI engineering, piece by piece</h2>
+      <p>What I have designed and programmed inside MittensAI, ACMA, Talkable and my own tools.</p>
+      <ul class="why"><li><strong>Agent loop.</strong> Written from scratch in Rust: it runs commands from the token stream and escalates to a stronger model after two failures.</li><li><strong>Tool calling.</strong> 12 tools for the voice agent, validated with JSON Schema and authorised per company.</li><li><strong>Real-time voice.</strong> SIP calls, voice activity detection (VAD) and two recognisers arbitrated by confidence.</li><li><strong>Local inference.</strong> Whisper and Qwen3 quantised to 4 bits, on whisper.cpp, MLX and candle.</li><li><strong>RAG.</strong> Lexical top-k retrieval over each company’s documents, services and opening hours.</li><li><strong>MCP.</strong> A server of my own over streamable HTTP, behind OAuth 2.1 with PKCE and token rotation.</li><li><strong>Prompt injection.</strong> Outside content is marked as data, and permissions live in code, out of the model’s reach.</li><li><strong>Evals.</strong> Suites against real models that check results and time each order, on a simulated desktop.</li></ul>
+    </div>
+  </section>
+
   <section class="stop" id="ai" data-stop="ai">
     <div class="panel">
       <h2>Building with AI coding agents since 2025</h2>
       <p class="fig"><b>9.6 B+</b> <span>tokens processed with agents in the last six months, measured with toktop, my own tool.</span></p>
       <p>I work with Claude Code every day, and with other harnesses such as Codex, opencode, DSH and Pi. I use them as an engineering tool: I decide the design, they speed up the work, and I check the result.</p>
-      <ul class="why"><li><strong>The right model for each task.</strong> I start with the cheapest that meets the bar, move up only if it falls short, and write down what worked.</li><li><strong>Orchestration.</strong> Subagents with their own context, reusable skills, hooks and MCP servers.</li><li><strong>Context and cost.</strong> Prompt caching, short contexts and real usage figures.</li><li><strong>Verification.</strong> Tests, automated checks and review before anything is published.</li></ul>
-      <p>And I build agents of my own: MittensAI works a computer and ACMA answers the phone.</p>
+      <ul class="why"><li><strong>The right model for each task.</strong> I route by cost and quality among Claude, GPT, Gemini, DeepSeek, GLM and Nemotron, and move up a tier only when needed.</li><li><strong>Multi-agent orchestration.</strong> Parallel subagents with isolated context, structured output and a critic that reviews the result. Packaged as skills of my own.</li><li><strong>Context engineering.</strong> Prompt caching, compact contexts and measured token use.</li><li><strong>Verification.</strong> Tests, automated checks and review before anything is published.</li></ul>
       <ul class="stack"><li>Claude Code</li><li>Codex</li><li>opencode</li><li>DSH</li><li>Pi</li></ul>
     </div>
   </section>
